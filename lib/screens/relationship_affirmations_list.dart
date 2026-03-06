@@ -31,6 +31,7 @@ class RelationshipAffirmationsList extends StatelessWidget {
       floatingActionButton: FloatingActionButton(onPressed: (){Navigator.push(context, MaterialPageRoute(builder: (context)=>AffirmationsScreenOne()));},
         child: Row(
           children: [
+            SizedBox(),
             IconButton(onPressed: (){
               Navigator.push(context, MaterialPageRoute(builder: (context)=>AffirmationsScreenOne()));
             }, icon: Icon(Icons.done,color: Colors.green,size: 40,))

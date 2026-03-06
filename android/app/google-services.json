@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "150270461204",
+    "project_id": "manifestcolab",
+    "storage_bucket": "manifestcolab.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:150270461204:android:c1a0e5d1c298199275ae01",
+        "android_client_info": {
+          "package_name": "com.example.mpt_production"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5aK8DJvSo_mMXYawr24dSYvSdtoOcjgo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

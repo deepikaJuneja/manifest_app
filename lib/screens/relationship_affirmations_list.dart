@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import '../models/app_constants.dart';
@@ -12,31 +13,73 @@ class RelationshipAffirmationsList extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text("Tap to add"),
-        leading: IconButton(onPressed: (){
-          Navigator.pop(context);
-        }, icon: Icon(Icons.arrow_back)),
-      ),
-      body: InkWell(onTap: (){
-        Navigator.push(context, MaterialPageRoute(builder: (context)=>CreateAffirmationsScreen()));
-      },
-        child: ListView.separated(itemCount: AppConstants.spAffirmationList.length,
-          itemBuilder: (context, index) {
-            return ListTile(
-                title: Text(AppConstants.spAffirmationList[index])
-            );
-          }, separatorBuilder: (BuildContext context, int index) { return Divider() ;},
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(Icons.arrow_back),
         ),
       ),
+      body: ListView.separated(
+        itemCount: AppConstants.spAffirmationList.length,
+        itemBuilder: (context, index) {
+          return InkWell(
+            onTap: () {
+              CollectionReference affirmationcollection = FirebaseFirestore
+                  .instance
+                  .collection('affirmation');
+              affirmationcollection.add({
+                "affirmationTxt": AppConstants.lifeAffirmationList[index],
+              });
 
-      floatingActionButton: FloatingActionButton(onPressed: (){Navigator.push(context, MaterialPageRoute(builder: (context)=>AffirmationsScreenOne()));},
+              showDialog(
+                context: context,
+                builder: (dialogContext) {
+                  return AlertDialog(
+                    title: Text("Affirmation added Successfully"),
+                    actions: [TextButton(onPressed: () {
+                      Navigator.pop(dialogContext);
+                      Navigator.pop(context);
+                    }, child: Text("OK"))],
+
+                  );
+                },
+              );
+            },
+            child: ListTile(
+              title: Text(AppConstants.lifeAffirmationList[index]),
+            ),
+          );
+        },
+        separatorBuilder: (BuildContext context, int index) {
+          return Divider();
+        },
+      ),
+
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => AffirmationsScreenOne()),
+          );
+        },
         child: Row(
           children: [
             SizedBox(),
-            IconButton(onPressed: (){
-              Navigator.push(context, MaterialPageRoute(builder: (context)=>AffirmationsScreenOne()));
-            }, icon: Icon(Icons.done,color: Colors.green,size: 40,))
+            IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => AffirmationsScreenOne(),
+                  ),
+                );
+              },
+              icon: Icon(Icons.done, color: Colors.green, size: 40),
+            ),
           ],
-        ),),
+        ),
+      ),
     );
   }
 }

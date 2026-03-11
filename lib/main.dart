@@ -1,10 +1,11 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:mpt_production/screens/home_screen.dart';
 
-import 'package:mpt_production/screens/journal_screen.dart';
+import 'firebase_options.dart';
 
-
-
-void main() {
+void main() async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -35,8 +36,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: JournalScreen(),
+      home: HomeScreen(),
     );
   }
 }
-

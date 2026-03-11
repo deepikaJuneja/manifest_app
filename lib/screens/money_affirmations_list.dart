@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:mpt_production/models/app_constants.dart';
 
@@ -19,17 +20,38 @@ class MoneyAffirmationsList extends StatelessWidget {
           icon: Icon(Icons.arrow_back),
         ),
       ),
-      body: InkWell(onTap: (){
-        Navigator.push(context, MaterialPageRoute(builder: (context)=>CreateAffirmationsScreen()));
-      },
-        child: ListView.separated(itemCount: AppConstants.moneyAffirmationList.length,
+      body:
+      ListView.separated(itemCount: AppConstants.moneyAffirmationList.length,
           itemBuilder: (context, index) {
-            return ListTile(
-              title: Text(AppConstants.moneyAffirmationList[index])
+            return InkWell(
+              onTap: () {
+                CollectionReference affirmationcollection = FirebaseFirestore
+                    .instance
+                    .collection('affirmation');
+                affirmationcollection.add({
+                  "affirmationTxt": AppConstants.moneyAffirmationList[index],
+                });
+
+                showDialog(
+                  context: context,
+                  builder: (dialogContext) {
+                    return AlertDialog(
+                      title: Text("Affirmation added Successfully"),
+                      actions: [TextButton(onPressed: () {
+                        Navigator.pop(dialogContext);
+                        Navigator.pop(context);
+                      }, child: Text("OK"))],
+
+                    );
+                  },
+                );
+              },
+              child: ListTile(
+                title: Text(AppConstants.lifeAffirmationList[index]),
+              ),
             );
           }, separatorBuilder: (BuildContext context, int index) { return Divider() ;},
         ),
-      ),
 
       floatingActionButton: FloatingActionButton(onPressed: (){Navigator.push(context, MaterialPageRoute(builder: (context)=>AffirmationsScreenOne()));},
         child: Row(

@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:mpt_production/models/app_constants.dart';
@@ -5,8 +6,8 @@ import 'package:mpt_production/screens/affirmations_screen_one.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
 class CreateAffirmationsScreen extends StatelessWidget {
-  const CreateAffirmationsScreen({super.key});
-
+   CreateAffirmationsScreen({super.key});
+  TextEditingController affirmationTxtEditingController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,11 +18,15 @@ class CreateAffirmationsScreen extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: 60),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  IconButton(onPressed: (){
-                    Navigator.pop(context);
-                  }, icon: Icon(Icons.arrow_back, color: Colors.white,)),
+                  IconButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    icon: Icon(Icons.arrow_back, color: Colors.white),
+                  ),
                   Text(
                     "Create Affirmation",
                     style: TextStyle(
@@ -30,9 +35,15 @@ class CreateAffirmationsScreen extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  IconButton(onPressed: (){
-                    Navigator.push(context, MaterialPageRoute(builder: (context)=>HomeScreen()));
-                  }, icon: Icon(Icons.home, color: Colors.white,))
+                  IconButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => HomeScreen()),
+                      );
+                    },
+                    icon: Icon(Icons.home, color: Colors.white),
+                  ),
                 ],
               ),
               Center(
@@ -47,16 +58,31 @@ class CreateAffirmationsScreen extends StatelessWidget {
                 },
                 maxLines: 2,
                 style: TextStyle(color: Colors.white),
+                controller: affirmationTxtEditingController,
                 decoration: InputDecoration(
-                  hintText: "Type your Affirmation here manually...",
+
+                  hintText:  "Type your Affirmation here manually...",
                   hintStyle: TextStyle(color: Colors.grey),
                   border: OutlineInputBorder(),
                 ),
+
               ),
               SizedBox(height: 10),
               ElevatedButton(
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context)=>AffirmationsScreenOne()));
+                  CollectionReference affirmationcollection = FirebaseFirestore
+                      .instance
+                      .collection('affirmation');
+                  affirmationcollection.add({
+                    "affirmationTxt": affirmationTxtEditingController.text.toString(),
+                  });
+
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => AffirmationsScreenOne(),
+                    ),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
@@ -81,7 +107,7 @@ class CreateAffirmationsScreen extends StatelessWidget {
                   crossAxisCount: 2,
                   crossAxisSpacing: 0,
                   mainAxisSpacing: 15,
-                  mainAxisExtent: 210,
+                  mainAxisExtent: 260,
                 ),
                 itemCount: AppConstants.affirmationCategoryConstants.length,
                 itemBuilder: (context, index) {
@@ -124,7 +150,8 @@ class CreateAffirmationsScreen extends StatelessWidget {
                                         .affirmationCategoryName,
                                     style: TextStyle(
                                       color: Colors.white,
-                                      fontSize: 15,fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
                                 ),
@@ -141,9 +168,7 @@ class CreateAffirmationsScreen extends StatelessWidget {
           ),
         ),
       ),
-
     );
-    
   }
 }
 
@@ -166,4 +191,3 @@ Widget stackPhoto() {
     ],
   );
 }
-

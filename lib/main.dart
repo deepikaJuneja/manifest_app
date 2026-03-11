@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:mpt_production/screens/home_screen.dart';
 
 import 'package:mpt_production/screens/journal_screen.dart';
+import 'package:mpt_production/screens/my_login_signup_page.dart';
+import 'package:mpt_production/screens/the_home_page.dart';
 
 
 
@@ -35,7 +38,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: JournalScreen(),
+      home: HomeScreen(),
     );
   }
 }

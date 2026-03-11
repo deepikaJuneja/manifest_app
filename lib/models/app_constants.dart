@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:mpt_production/models/affirmation_category_model.dart';
 import 'package:mpt_production/models/tools_model.dart';
+import 'package:mpt_production/models/vision_board_career_model.dart';
+import 'package:mpt_production/models/vision_board_category_model.dart';
+import 'package:mpt_production/models/vision_board_health_model.dart';
+import 'package:mpt_production/models/vision_board_life_goals_model.dart';
+import 'package:mpt_production/models/vision_board_relationships_model.dart';
 import 'package:mpt_production/screens/affirmations_screen_one.dart';
 import 'package:mpt_production/screens/goals_screen.dart';
 import 'package:mpt_production/screens/gratitude_screen.dart';
@@ -12,6 +17,10 @@ import 'package:mpt_production/screens/me_and_my_life_affirmations_list.dart';
 import 'package:mpt_production/screens/meditation_screen.dart';
 import 'package:mpt_production/screens/money_affirmations_list.dart';
 import 'package:mpt_production/screens/relationship_affirmations_list.dart';
+import 'package:mpt_production/screens/vision_board_career_add.dart';
+import 'package:mpt_production/screens/vision_board_health_add.dart';
+import 'package:mpt_production/screens/vision_board_life_goals_add.dart';
+import 'package:mpt_production/screens/vision_board_relationships_add.dart';
 import 'package:mpt_production/screens/vision_board_screen.dart';
 
 class AppConstants {
@@ -94,6 +103,19 @@ class AppConstants {
     "Our love story is beautiful and lasting."
   ];
 
+  static final List<String> visionBoardCategories = [
+    "All Boards", "Life Goals", "Career", "Health", "Relations"
+  ];
+
+  static final List <VisionBoardCategoryModel> chooseVisionBoardCategories = [
+
+    VisionBoardCategoryModel(visionBoardCategoryId: 0, visionBoardCategoryName: "Life Goals", visionBoardCategoryImagePath: "assets/vision_board_images/goalsvisioninto.png"),
+    VisionBoardCategoryModel(visionBoardCategoryId: 1, visionBoardCategoryName: "Career", visionBoardCategoryImagePath: "assets/vision_board_images/careervisionintro.png"),
+    VisionBoardCategoryModel(visionBoardCategoryId: 2, visionBoardCategoryName: "Health", visionBoardCategoryImagePath: "assets/vision_board_images/healthvisionintro.png"),
+    VisionBoardCategoryModel(visionBoardCategoryId: 3, visionBoardCategoryName: "Relations", visionBoardCategoryImagePath: "assets/vision_board_images/relationshipvisionintro.png"),
+
+  ];
+
   static final List<Widget> navigationWidget = [
     GoalsScreen(),
     MeditationScreen(),
@@ -105,11 +127,48 @@ class AppConstants {
     MagicNotes(),
   ];
 
+  static final List <Widget> navigateToVisionBoardCreation =
+  [
+    VisionBoardLifeGoalsAdd(),
+    VisionBoardCareerAdd(),
+    VisionBoardHealthAdd(),
+    VisionBoardRelationshipsAdd(),
+  ];
+
   static final List <Widget> premadeAffirmationWidget = [
     MoneyAffirmationsList(),
     HealthAffirmationsList(),
     MeAndMyLifeAffirmationsList(),
     RelationshipAffirmationsList()
+  ];
+
+  static final List<VisionBoardHealthModel> healthRelatedVisualPics = [
+    VisionBoardHealthModel(visionBoardHealthPicId: 0, visionBoardHealthPicName: "Physical Health", visionBoardHealthPicImagePath: "assets/vision_board_images/health_visualisation_images/physical_health.jpg"),
+    VisionBoardHealthModel(visionBoardHealthPicId: 1 , visionBoardHealthPicName: "Mental Health", visionBoardHealthPicImagePath: "assets/vision_board_images/health_visualisation_images/mental_health.jpg"),
+    VisionBoardHealthModel(visionBoardHealthPicId: 2, visionBoardHealthPicName: "Intellectual Health", visionBoardHealthPicImagePath: "assets/vision_board_images/health_visualisation_images/intellectual_health.jpg"),
+    VisionBoardHealthModel(visionBoardHealthPicId: 3, visionBoardHealthPicName: "Nutritional Health", visionBoardHealthPicImagePath: "assets/vision_board_images/health_visualisation_images/nutritional_health.jpg"),
+
+  ];
+
+  static final List<VisionBoardCareerModel> careerRelatedVisualPics = [
+    VisionBoardCareerModel(visionBoardCareerID: 0, visionBoardCareerPicName: "Getting Offers", visionBoardCareerImagePath: "assets/vision_board_images/career_visualisation_images/getting_offers.jpg"),
+    VisionBoardCareerModel(visionBoardCareerID: 1, visionBoardCareerPicName: "Successfully Leading the Team", visionBoardCareerImagePath: "assets/vision_board_images/career_visualisation_images/leading_the_team.jpg"),
+    VisionBoardCareerModel(visionBoardCareerID: 2, visionBoardCareerPicName: "Supportive Co-workers", visionBoardCareerImagePath: "assets/vision_board_images/career_visualisation_images/supporting_coworkers.jpg"),
+    VisionBoardCareerModel(visionBoardCareerID: 3, visionBoardCareerPicName: "CEO of the Company", visionBoardCareerImagePath: "assets/vision_board_images/career_visualisation_images/ceo_of_the_company.jpg"),
+  ];
+  
+  static final List <VisionBoardRelationshipsModel> relationshipsRelatedVisualPics = [
+    VisionBoardRelationshipsModel(visionBoardRelationshipsImageID: 0, visionBoardRelationshipsImageName: "To find SP", visionBoardRelationshipsImagePath: "assets/vision_board_images/sp_visualisation_images/To_find_the_spause.jpg"),
+    VisionBoardRelationshipsModel(visionBoardRelationshipsImageID: 0, visionBoardRelationshipsImageName: "SP to propose", visionBoardRelationshipsImagePath: "assets/vision_board_images/sp_visualisation_images/To_find_the_spause.jpg"),
+    VisionBoardRelationshipsModel(visionBoardRelationshipsImageID: 0, visionBoardRelationshipsImageName: "Long lasting Relationship", visionBoardRelationshipsImagePath: "assets/vision_board_images/sp_visualisation_images/To_take_relationship_to_the_next_level.jpg"),
+    VisionBoardRelationshipsModel(visionBoardRelationshipsImageID: 0, visionBoardRelationshipsImageName: "Vacation with SP", visionBoardRelationshipsImagePath: "assets/vision_board_images/sp_visualisation_images/vacation_with_the_SP.jpg"),
+  ];
+
+  static final List <VisionBoardLifeGoalsModel> lifeGoalsRelatedVisualPics = [
+    VisionBoardLifeGoalsModel(visionBoardLifeGoalsID: 0, visionBoardLifeGoalsName: "Achieve by Date", visionBoardLifeGoalsImagePath: "assets/vision_board_images/life_goals_visualisation_images/achieve_something_by_this_date.jpg"),
+    VisionBoardLifeGoalsModel(visionBoardLifeGoalsID: 1, visionBoardLifeGoalsName: "Long Term Goals", visionBoardLifeGoalsImagePath: "assets/vision_board_images/life_goals_visualisation_images/long_term_goals.jpg"),
+    VisionBoardLifeGoalsModel(visionBoardLifeGoalsID: 2, visionBoardLifeGoalsName: "To Do something Great", visionBoardLifeGoalsImagePath: "assets/vision_board_images/life_goals_visualisation_images/to_do_something_great.jpg"),
+    VisionBoardLifeGoalsModel(visionBoardLifeGoalsID: 3, visionBoardLifeGoalsName: "Move fast to the Goal", visionBoardLifeGoalsImagePath: "assets/vision_board_images/life_goals_visualisation_images/move_fast_to_the_goal.jpg"),
   ];
 
   static final List<ToolsModel> toolConstants = [
@@ -181,4 +240,6 @@ class AppConstants {
           "assets/course_images/sp_affirmations.png",
     ),
   ];
+
 }
+

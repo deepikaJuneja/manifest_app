@@ -2,6 +2,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
+import 'package:mpt_production/screens/journal_screen.dart';
+import 'package:mpt_production/screens/my_login_signup_page.dart';
+import 'package:mpt_production/screens/the_home_page.dart';
 import 'firebase_options.dart';
 
 void main() async {

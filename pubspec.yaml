@@ -89,6 +89,27 @@ flutter:
     - assets/course_images/life_affirmations.png
     - assets/course_images/sp_affirmations.png
     - assets/course_images/money_manifest_affirmations.png
+    - assets/vision_board_images/careervisionintro.png
+    - assets/vision_board_images/goalsvisioninto.png
+    - assets/vision_board_images/healthvisionintro.png
+    - assets/vision_board_images/relationshipvisionintro.png
+    - assets/vision_board_images/health_visualisation_images/intellectual_health.jpg
+    - assets/vision_board_images/health_visualisation_images/nutritional_health.jpg
+    - assets/vision_board_images/health_visualisation_images/physical_health.jpg
+    - assets/vision_board_images/health_visualisation_images/sleep_and_rest.jpg
+    - assets/vision_board_images/health_visualisation_images/mental_health.jpg
+    - assets/vision_board_images/career_visualisation_images/ceo_of_the_company.jpg
+    - assets/vision_board_images/career_visualisation_images/getting_offers.jpg
+    - assets/vision_board_images/career_visualisation_images/leading_the_team.jpg
+    - assets/vision_board_images/career_visualisation_images/supporting_coworkers.jpg
+    - assets/vision_board_images/sp_visualisation_images/SP_to_propose.jpg
+    - assets/vision_board_images/sp_visualisation_images/To_find_the_spause.jpg
+    - assets/vision_board_images/sp_visualisation_images/To_take_relationship_to_the_next_level.jpg
+    - assets/vision_board_images/sp_visualisation_images/vacation_with_the_SP.jpg
+    - assets/vision_board_images/life_goals_visualisation_images/achieve_something_by_this_date.jpg
+    - assets/vision_board_images/life_goals_visualisation_images/long_term_goals.jpg
+    - assets/vision_board_images/life_goals_visualisation_images/move_fast_to_the_goal.jpg
+    - assets/vision_board_images/life_goals_visualisation_images/to_do_something_great.jpg
 
   #   - images/a_dot_ham.jpeg
 

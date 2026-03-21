@@ -1,12 +1,16 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mpt_production/models/app_constants.dart';
 import 'package:mpt_production/screens/selected_image_for_vision_board.dart';
 
 import 'home_screen.dart';
 
 class VisionBoardHealthAdd extends StatelessWidget {
-  const VisionBoardHealthAdd({super.key});
-
+   VisionBoardHealthAdd({super.key});
+ImagePicker _imagePicker = ImagePicker();
+File? selectedImage;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -104,15 +108,20 @@ class VisionBoardHealthAdd extends StatelessWidget {
       borderRadius: BorderRadius.circular(15),
       ),
       child: Center(
-      child: Column(
-        children: [
-          Icon(Icons.upload, color: Colors.white,size: 35,),
-          Text(
-          "Tap here to upload image from your gallery",
-          style: TextStyle(color: Colors.white, fontSize: 20),
-          textAlign: TextAlign.center,
-          ),
-        ],
+      child: InkWell(
+        onTap: ()async{
+         await pickImageFromGallery(context);
+        },
+        child: Column(
+          children: [
+            Icon(Icons.upload, color: Colors.white,size: 35,),
+            Text(
+            "Tap here to upload image from your gallery",
+            style: TextStyle(color: Colors.white, fontSize: 20),
+            textAlign: TextAlign.center,
+            ),
+          ],
+        ),
       ),
       ),
       ),
@@ -122,5 +131,15 @@ class VisionBoardHealthAdd extends StatelessWidget {
     ),
     ),
     );
+  }
+  Future<void> pickImageFromGallery(context)async{
+    final XFile? image =  await _imagePicker.pickImage(source: ImageSource.gallery);
+    if (image == null){
+      print("No image seleted");
+    }else{
+      selectedImage = File(image.path);
+      Navigator.push(context, MaterialPageRoute(builder: (context)=>SelectedImageForVisionBoard(selectedImage: selectedImage)));
+      print(selectedImage);
+    }
   }
 }

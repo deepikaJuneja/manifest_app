@@ -42,82 +42,80 @@ class VisionBoardRelationshipsAdd extends StatelessWidget {
           ),
         ],
       ),
-      body: Container(
-    child: Column(
-    children: [
-    Text(
-      "Choose from the Vision Board Category",
-      style: TextStyle(color: Colors.purple, fontSize: 20),
-    ),
-    Container(
-    height: 400,
-    child: Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 30),
-    child: GridView.builder(
-    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-    crossAxisCount: 2,
-    crossAxisSpacing: 12,
-    mainAxisSpacing: 12,
+      body: Column(
+      children: [
+      Text(
+        "Choose from the Vision Board Category",
+        style: TextStyle(color: Colors.purple, fontSize: 20),
+      ),
+      SizedBox(
+      height: 400,
+      child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 30),
+      child: GridView.builder(
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      crossAxisCount: 2,
+      crossAxisSpacing: 12,
+      mainAxisSpacing: 12,
 
-    ),
-    shrinkWrap: true,
-    physics: const NeverScrollableScrollPhysics(),
-    itemCount: AppConstants.relationshipsRelatedVisualPics.length,
-    itemBuilder: (context, index) {
+      ),
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: AppConstants.relationshipsRelatedVisualPics.length,
+      itemBuilder: (context, index) {
 
-    AppConstants.relationshipsRelatedVisualPics[index];
+      AppConstants.relationshipsRelatedVisualPics[index];
 
-    return InkWell(onTap: (){
-    Navigator.push(context, MaterialPageRoute(builder: (context)=> SelectedImageForVisionBoard()));
-    },
-    child: Card(
-    child: Column(
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-    Image.asset(
-    AppConstants.relationshipsRelatedVisualPics[index].visionBoardRelationshipsImagePath,
-    height: 80,
-    ),
-    const SizedBox(height: 10),
-    Text(
-    AppConstants.relationshipsRelatedVisualPics[index].visionBoardRelationshipsImageName,
-    style: TextStyle(fontSize: 20),textAlign: TextAlign.center,
-    ),
-    ],
-    ),
-    ),
-    );
-    },
-    ),
-    ),
-    ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        child: InkWell(onTap: (){},
-          child: Container(
-            height: 100,
-            decoration: BoxDecoration(
-              color: Colors.purple,
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: Center(
-              child: Column(
-                children: [
-                  Icon(Icons.upload, color: Colors.white,size: 35,),
-                  Text(
-                    "Tap here to upload image from your gallery",
-                    style: TextStyle(color: Colors.white, fontSize: 20),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+      return InkWell(onTap: (){
+      Navigator.push(context, MaterialPageRoute(builder: (context)=> SelectedImageForVisionBoard()));
+      },
+      child: Card(
+      child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+      Image.asset(
+      AppConstants.relationshipsRelatedVisualPics[index].visionBoardRelationshipsImagePath,
+      height: 80,
+      ),
+      const SizedBox(height: 10),
+      Text(
+      AppConstants.relationshipsRelatedVisualPics[index].visionBoardRelationshipsImageName,
+      style: TextStyle(fontSize: 20),textAlign: TextAlign.center,
+      ),
+      ],
+      ),
+      ),
+      );
+      },
+      ),
+      ),
+      ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: InkWell(onTap: (){},
+            child: Container(
+              height: 100,
+              decoration: BoxDecoration(
+                color: Colors.purple,
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Center(
+                child: Column(
+                  children: [
+                    Icon(Icons.upload, color: Colors.white,size: 35,),
+                    Text(
+                      "Tap here to upload image from your gallery",
+                      style: TextStyle(color: Colors.white, fontSize: 20),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         ),
+      ],
       ),
-    ],
-    ),
-    ),
     );
   }
 }

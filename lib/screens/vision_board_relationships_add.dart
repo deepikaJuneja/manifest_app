@@ -1,12 +1,17 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mpt_production/models/app_constants.dart';
+import 'package:mpt_production/screens/selected_image_for_relationships_vision_board.dart';
 import 'package:mpt_production/screens/selected_image_for_vision_board.dart';
 
 import 'home_screen.dart';
 
 class VisionBoardRelationshipsAdd extends StatelessWidget {
-  const VisionBoardRelationshipsAdd({super.key});
-
+   VisionBoardRelationshipsAdd({super.key});
+ImagePicker _imagePicker = ImagePicker();
+File? selectedRelationImage;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -66,6 +71,44 @@ class VisionBoardRelationshipsAdd extends StatelessWidget {
 
       AppConstants.relationshipsRelatedVisualPics[index];
 
+    return InkWell(onTap: (){
+    Navigator.push(context, MaterialPageRoute(builder: (context)=> SelectedImageForVisionBoard()));
+    },
+    child: Card(
+    child: Column(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+    Image.asset(
+    AppConstants.relationshipsRelatedVisualPics[index].visionBoardRelationshipsImagePath,
+    height: 80,
+    ),
+    const SizedBox(height: 10),
+    Text(
+    AppConstants.relationshipsRelatedVisualPics[index].visionBoardRelationshipsImageName,
+    style: TextStyle(fontSize: 20),textAlign: TextAlign.center,
+    ),
+    ],
+    ),
+    ),
+    );
+    },
+    ),
+    ),
+    ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        child: InkWell(onTap: (){},
+          child: Container(
+            height: 100,
+            decoration: BoxDecoration(
+              color: Colors.purple,
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: Center(
+              child: InkWell(
+                onTap: (){
+                  pickImageFromGallery(context);
+                },
       return InkWell(onTap: (){
       Navigator.push(context, MaterialPageRoute(builder: (context)=> SelectedImageForVisionBoard()));
       },
@@ -117,5 +160,15 @@ class VisionBoardRelationshipsAdd extends StatelessWidget {
       ],
       ),
     );
+  }
+  Future<void> pickImageFromGallery(context)async{
+    final XFile? image =  await _imagePicker.pickImage(source: ImageSource.gallery);
+    if(image == null){
+      print("No Image selected");
+    }else{
+      selectedRelationImage = File(image.path);
+      Navigator.push(context, MaterialPageRoute(builder: (context)=>SelectedImageForRelationshipsVisionBoard(selectedImage: selectedRelationImage)));
+
+    }
   }
 }

@@ -46,33 +46,32 @@ File? selectedImage;
           ),
         ],
       ),
-      body: Container(
-    child: Column(
-    children: [
-    Text(
-      "Tap on image to select and write your visualisation",
-      style: TextStyle(color: Colors.purple, fontSize: 20),
-    ),
-    Container(
-    height: 400,
-    child: Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 30),
-    child: GridView.builder(
-    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-    crossAxisCount: 2,
-    crossAxisSpacing: 12,
-    mainAxisSpacing: 12,
+      body: Column(
+      children: [
+      Text(
+        "Tap on image to select and write your visualisation",
+        style: TextStyle(color: Colors.purple, fontSize: 20),
+      ),
+      SizedBox(
+      height: 400,
+      child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 30),
+      child: GridView.builder(
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      crossAxisCount: 2,
+      crossAxisSpacing: 12,
+      mainAxisSpacing: 12,
 
-    ),
-    shrinkWrap: true,
-    physics: const NeverScrollableScrollPhysics(),
-    itemCount: AppConstants.healthRelatedVisualPics.length,
-    itemBuilder: (context, index) {
-    final category =
-    AppConstants.healthRelatedVisualPics[index];
+      ),
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: AppConstants.healthRelatedVisualPics.length,
+      itemBuilder: (context, index) {
+      final category =
+      AppConstants.healthRelatedVisualPics[index];
 
-    return InkWell(onTap: (){
-      Navigator.push(context, MaterialPageRoute(builder: (context)=>SelectedImageForVisionBoard()));
+      return InkWell(onTap: (){
+        Navigator.push(context, MaterialPageRoute(builder: (context)=>SelectedImageForVisionBoard()));
 
     },
     child: Card(
@@ -112,6 +111,40 @@ File? selectedImage;
         onTap: ()async{
          await pickImageFromGallery(context);
         },
+      },
+      child: Card(
+      child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+      Image.asset(
+      category.visionBoardHealthPicImagePath,
+      height: 80,
+      ),
+      const SizedBox(height: 10),
+      Text(
+      AppConstants
+          .healthRelatedVisualPics[index]
+          .visionBoardHealthPicName,
+      style: TextStyle(fontSize: 20),
+      ),
+      ],
+      ),
+      ),
+      );
+      },
+      ),
+      ),
+      ),
+      Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: InkWell(onTap: (){},
+        child: Container(
+        height: 100,
+        decoration: BoxDecoration(
+        color: Colors.purple,
+        borderRadius: BorderRadius.circular(15),
+        ),
+        child: Center(
         child: Column(
           children: [
             Icon(Icons.upload, color: Colors.white,size: 35,),
@@ -122,14 +155,12 @@ File? selectedImage;
             ),
           ],
         ),
+        ),
+        ),
       ),
       ),
+      ],
       ),
-    ),
-    ),
-    ],
-    ),
-    ),
     );
   }
   Future<void> pickImageFromGallery(context)async{

@@ -112,6 +112,14 @@ flutter:
     - assets/vision_board_images/life_goals_visualisation_images/long_term_goals.jpg
     - assets/vision_board_images/life_goals_visualisation_images/move_fast_to_the_goal.jpg
     - assets/vision_board_images/life_goals_visualisation_images/to_do_something_great.jpg
+    - assets/json_animations/planning_animation.json
+    - assets/json_animations/thank_you_animation.json
+    - assets/guided_meditation/meditation_man_vid1.png
+    - assets/guided_meditation/meditation_woman_vid2.png
+    - assets/tools_images/guided_visualisation.png
+    - assets/guided_visualisation/guided_visualisation_money_manifestation.png
+    - assets/guided_visualisation/guided_visualisation_dream_home.png
+    - assets/guided_visualisation/guided_visualisation_dream_health.png
 
   #   - images/a_dot_ham.jpeg
 

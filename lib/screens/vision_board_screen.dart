@@ -1,10 +1,12 @@
-import 'dart:math';
+
+
 
 import 'package:flutter/material.dart';
 import 'package:mpt_production/models/app_constants.dart';
 import 'package:mpt_production/screens/create_new_vision_board.dart';
 import 'package:mpt_production/screens/vision_board_career_add.dart';
-import 'package:mpt_production/screens/vision_board_health_add.dart';
+
+
 import 'package:mpt_production/screens/vision_board_life_goals_add.dart';
 import 'package:mpt_production/screens/vision_board_view.dart';
 
@@ -252,14 +254,15 @@ Widget visionBoardImageCollection({
                           children: [
                             Container(
                               width: 90,
+
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                color: Colors.purple.shade50,
+                              ),
                               child: Text(
                                 categoryOfVisionBoard,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(color: Colors.purple),
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                color: Colors.purple.shade50,
                               ),
                             ),
                             Text(timeAgo, style: TextStyle(color: Colors.grey)),

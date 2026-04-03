@@ -10,8 +10,10 @@ import 'package:mpt_production/screens/message_to_universe.dart';
 import 'package:mpt_production/screens/notifications_page.dart';
 import 'package:mpt_production/screens/privacy_policy.dart';
 import 'package:mpt_production/screens/progress_page.dart';
+import 'package:mpt_production/screens/terms_and_conditions.dart';
 import 'package:mpt_production/screens/the_home_page.dart';
 import 'package:mpt_production/screens/user_profile_page.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,6 +24,38 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
 
+  TimeOfDay? selectedTime;
+
+  Future<void> pickTime () async {
+    final TimeOfDay? time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+
+    if (time != null) {
+      setState(() {
+        selectedTime = time;
+      });
+    }
+  }
+
+  Future<void> sendEmail() async {
+    final Uri emailUri = Uri(
+      scheme: 'mailto',
+      path: 'manifestationvidya@gmail.com', // 👈 your email
+      query: Uri.encodeFull(
+        'subject=Feedback&body=Hello, I want to share something...',
+      ),
+    );
+
+    if (await canLaunchUrl(emailUri)) {
+      await launchUrl(emailUri);
+    } else {
+      throw 'Could not launch email app';
+    }
+  }
+
+
   final navigationKey = GlobalKey<CurvedNavigationBarState>();
 
   int index = 0;
@@ -29,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final items = <Widget>[
     Icon(Icons.home, size: 30),
     Icon(Icons.local_library_rounded, size: 30),
-    Icon(Icons.auto_graph, size: 30),
+    // Icon(Icons.auto_graph, size: 30),
     Icon(Icons.live_tv, size: 30),
     Icon(Icons.mark_chat_read, size: 30),
   ];
@@ -37,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final screens = [
     TheHomePage(),
     LearnPage(),
-    ProgressPage(),
+    // ProgressPage(),
     ManifestationTv(),
     MessageToUniverse()
 
@@ -147,7 +181,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     children: [
                       SizedBox(height: 10),
-                      setPreferenceFullDrawerItem(),
+                      setPreferenceFullDrawerItem(
+                        pickTimeMorning: pickTime,
+                        pickTimeNight: pickTime
+                      ),
                       SizedBox(height: 10),
                       drawerItemSingle(
                         itemName: "Privacy Policy",
@@ -160,19 +197,23 @@ class _HomeScreenState extends State<HomeScreen> {
                       drawerItemSingle(
                         itemName: "Terms & Conditions",
                         itemIcon: Icons.book,
-                        drawerIconCallback: () {},
+                        drawerIconCallback: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=>TermsAndConditions()));
+                        },
                       ),
                       SizedBox(height: 10),
                       drawerItemSingle(
                         itemName: "Message to Developer",
                         itemIcon: Icons.chat,
-                        drawerIconCallback: () {},
+                        drawerIconCallback: sendEmail
                       ),
                       SizedBox(height: 10),
                       drawerItemSingle(
                         itemName: "Message to Universe",
                         itemIcon: Icons.mark_chat_read,
-                        drawerIconCallback: () {},
+                        drawerIconCallback: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=>MessageToUniverse()));
+                        },
                       ),
                       SizedBox(height: 10),
                       drawerItemSingle(
@@ -334,17 +375,19 @@ Widget commonLearnTitle({required String learnTitle}) {
   );
 }
 
-Widget courseThumbnail() {
+Widget courseThumbnail({required VoidCallback goToLearnPage}) {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 15),
-    child: Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        border: BoxBorder.all(color: Colors.grey.shade800, width: 6),
-      ),
-      child: Image.asset(
-        "assets/course_images/thumbnailforcourse.png",
-        fit: BoxFit.contain,
+    child: InkWell(onTap: goToLearnPage,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          border: BoxBorder.all(color: Colors.grey.shade800, width: 6),
+        ),
+        child: Image.asset(
+          "assets/course_images/thumbnailforcourse.png",
+          fit: BoxFit.contain,
+        ),
       ),
     ),
   );
@@ -404,7 +447,12 @@ Widget setPreferenceItemSingle({
   );
 }
 
-Widget setPreferenceFullDrawerItem() {
+Widget setPreferenceFullDrawerItem(
+{
+  required VoidCallback pickTimeMorning,
+  required VoidCallback pickTimeNight,
+}
+    ) {
   return Container(
     width: double.infinity,
     decoration: BoxDecoration(
@@ -429,12 +477,12 @@ Widget setPreferenceFullDrawerItem() {
         setPreferenceItemSingle(
           itemName: "Morning Reminder",
           itemIcon: Icons.watch_later_outlined,
-          drawerIconCallback: () {},
+          drawerIconCallback: pickTimeMorning
         ),
         setPreferenceItemSingle(
           itemName: "Night Reminder",
           itemIcon: Icons.watch_later_outlined,
-          drawerIconCallback: () {},
+          drawerIconCallback: pickTimeNight
         ),
       ],
     ),
@@ -471,3 +519,5 @@ String getFormattedDateTime() {
 
   return '$datePart | $timePart $timeZone';
 }
+
+// time picker functions

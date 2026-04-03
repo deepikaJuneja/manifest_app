@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mpt_production/models/affirmation_category_model.dart';
+import 'package:mpt_production/models/course_model.dart';
 import 'package:mpt_production/models/daily_dose_of_inspiration_model.dart';
 import 'package:mpt_production/models/tools_model.dart';
 import 'package:mpt_production/models/vision_board_career_model.dart';
@@ -163,6 +164,18 @@ class AppConstants {
     VisionBoardRelationshipsModel(visionBoardRelationshipsImageID: 0, visionBoardRelationshipsImageName: "SP to propose", visionBoardRelationshipsImagePath: "assets/vision_board_images/sp_visualisation_images/To_find_the_spause.jpg"),
     VisionBoardRelationshipsModel(visionBoardRelationshipsImageID: 0, visionBoardRelationshipsImageName: "Long lasting Relationship", visionBoardRelationshipsImagePath: "assets/vision_board_images/sp_visualisation_images/To_take_relationship_to_the_next_level.jpg"),
     VisionBoardRelationshipsModel(visionBoardRelationshipsImageID: 0, visionBoardRelationshipsImageName: "Vacation with SP", visionBoardRelationshipsImagePath: "assets/vision_board_images/sp_visualisation_images/vacation_with_the_SP.jpg"),
+  ];
+
+  static final List<CourseModel> courseChapterList = [
+    CourseModel(courseChapterId: 0, courseChapterName: "Introduction : Learn How to Manifest", courseChapterImagePath: "assets/video_course_images/chapter_one.png"),
+    CourseModel(courseChapterId: 1, courseChapterName: "TFAB : Thoughts, Feelings, Action, and Belief", courseChapterImagePath: "assets/video_course_images/chapter_two.png"),
+    CourseModel(courseChapterId: 2, courseChapterName: "Introduction : Learn How to Manifest", courseChapterImagePath: "assets/video_course_images/chapter_one.png"),
+    CourseModel(courseChapterId: 3, courseChapterName: "Introduction : Learn How to Manifest", courseChapterImagePath: "assets/video_course_images/chapter_one.png"),
+    CourseModel(courseChapterId: 4, courseChapterName: "Introduction : Learn How to Manifest", courseChapterImagePath: "assets/video_course_images/chapter_one.png"),
+    CourseModel(courseChapterId: 5, courseChapterName: "Introduction : Learn How to Manifest", courseChapterImagePath: "assets/video_course_images/chapter_one.png"),
+    CourseModel(courseChapterId: 6, courseChapterName: "Introduction : Learn How to Manifest", courseChapterImagePath: "assets/video_course_images/chapter_one.png"),
+
+
   ];
 
   static final List <VisionBoardLifeGoalsModel> lifeGoalsRelatedVisualPics = [

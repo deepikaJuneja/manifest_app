@@ -21,7 +21,7 @@ class _MyLoginSignupPageState extends State<MyLoginSignupPage> {
       
       body: SingleChildScrollView(
         child: Container(
-          
+          height: 1000,
           width: double.infinity, 
         
         

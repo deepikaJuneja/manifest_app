@@ -39,6 +39,7 @@ dependencies:
   lottie: ^3.3.2
   firebase_core: ^4.5.0
   cloud_firestore: ^6.1.3
+  url_launcher: ^6.3.2
   image_picker: ^1.2.1
   firebase_storage: ^13.1.0
 
@@ -120,6 +121,8 @@ flutter:
     - assets/guided_visualisation/guided_visualisation_money_manifestation.png
     - assets/guided_visualisation/guided_visualisation_dream_home.png
     - assets/guided_visualisation/guided_visualisation_dream_health.png
+    - assets/video_course_images/chapter_one.png
+    - assets/video_course_images/chapter_two.png
 
   #   - images/a_dot_ham.jpeg
 

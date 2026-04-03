@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:mpt_production/models/app_constants.dart';
+import 'package:mpt_production/screens/learn_page.dart';
 
 
 class TheHomePage extends StatefulWidget {
@@ -214,7 +215,9 @@ class _TheHomePageState extends State<TheHomePage> {
 
                 commonLearnTitle(learnTitle: "Learn to Manifest"),
 
-                courseThumbnail(),
+                courseThumbnail(navigateToLearn: (){
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=>LearnPage()));
+                }),
 
                 SizedBox(height: 80),
               ],
@@ -340,17 +343,19 @@ Widget commonLearnTitle({required String learnTitle}) {
   );
 }
 
-Widget courseThumbnail() {
+Widget courseThumbnail({required VoidCallback navigateToLearn}) {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 15),
-    child: Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        border: BoxBorder.all(color: Colors.grey.shade800, width: 6),
-      ),
-      child: Image.asset(
-        "assets/course_images/thumbnailforcourse.png",
-        fit: BoxFit.contain,
+    child: InkWell(onTap: navigateToLearn,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          border: BoxBorder.all(color: Colors.grey.shade800, width: 6),
+        ),
+        child: Image.asset(
+          "assets/course_images/thumbnailforcourse.png",
+          fit: BoxFit.contain,
+        ),
       ),
     ),
   );

@@ -54,12 +54,15 @@ class VisionBoardScreen extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Text(
-                "Visualize your dreams and manifest your reality",
-                style: TextStyle(
-                  color: Colors.purple,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+              Padding(
+                padding: const EdgeInsets.only(left: 12),
+                child: Text(
+                  "Visualize your dreams and manifest your reality",
+                  style: TextStyle(
+                    color: Colors.purple,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               InkWell(

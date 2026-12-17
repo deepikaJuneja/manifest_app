@@ -5,6 +5,8 @@ import 'package:mpt_production/screens/goals_screen.dart';
 
 import 'package:mpt_production/screens/home_screen.dart' show HomeScreen;
 
+import '../constants/app_colors.dart';
+
 class CreateGoals extends StatelessWidget {
   const CreateGoals({super.key});
 
@@ -12,7 +14,7 @@ class CreateGoals extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -20,14 +22,14 @@ class CreateGoals extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Center(
           child: Text(
             "Create Goals",
             style: TextStyle(
-              color: Colors.purple,
+              color: AppColors.purple,
               fontWeight: FontWeight.bold,
               fontSize: 25,
             ),
@@ -41,14 +43,14 @@ class CreateGoals extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       body: Center(
         child: Column(children: [
-          Text("Add a new Goal Here", style: TextStyle(color: Colors.blue,fontSize: 25,fontWeight: FontWeight.bold),),
+          Text("Add a new Goal Here", style: TextStyle(color: AppColors.blue,fontSize: 25,fontWeight: FontWeight.bold),),
           Lottie.asset("assets/json_animations/planning_animation.json",height: 200),
           SizedBox(height: 10,),
           commonTextFiledGoal(),
@@ -60,8 +62,8 @@ class CreateGoals extends StatelessWidget {
 
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
-              foregroundColor: Colors.white,
+              backgroundColor: AppColors.blue,
+              foregroundColor: AppColors.white,
 
             ),
             child: Text("Done"),
@@ -83,16 +85,16 @@ Widget commonTextFiledGoal (){
     padding: const EdgeInsets.all(8.0),
     child: Container(decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(15),
-      color: Colors.black
+      color: AppColors.black
     ),child: Padding(
       padding: const EdgeInsets.all(8.0),
       child: Column(
         children: [
-          Align(alignment: Alignment.topLeft,child: Text("Write your Goal Here",style: TextStyle(color: Colors.white, fontSize: 25,fontWeight: FontWeight.bold))),
+          Align(alignment: Alignment.topLeft,child: Text("Write your Goal Here",style: TextStyle(color: AppColors.white, fontSize: 25,fontWeight: FontWeight.bold))),
           TextField(maxLines: 4,
             decoration: InputDecoration(
               hintText: "(example) By June 2026 I will have earned USD 500000.00 ",
-              hintStyle: TextStyle(color: Colors.grey, fontSize: 25),
+              hintStyle: TextStyle(color: AppColors.grey, fontSize: 25),
             ),
           ),
 
@@ -107,16 +109,16 @@ Widget commonTextFiledActionToAchieveGoal (){
     padding: const EdgeInsets.all(8.0),
     child: Container(decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
-        color: Colors.black
+        color: AppColors.black
     ),child: Padding(
       padding: const EdgeInsets.all(8.0),
       child: Column(
         children: [
-          Align(alignment: Alignment.topLeft,child: Text("Write here Action plan to achieve it",style: TextStyle(color: Colors.white,fontSize: 20,fontWeight: FontWeight.bold))),
+          Align(alignment: Alignment.topLeft,child: Text("Write here Action plan to achieve it",style: TextStyle(color: AppColors.white,fontSize: 20,fontWeight: FontWeight.bold))),
           TextField(maxLines: 4,
             decoration: InputDecoration(
               hintText: "(example) to achieve this I am ready to work restlessly and take help of everybody who can contribute positively in the same. I am ready to believe that everything is possible. ",
-              hintStyle: TextStyle(color: Colors.grey, fontSize: 20),
+              hintStyle: TextStyle(color: AppColors.grey, fontSize: 20),
             ),
           )
         ],

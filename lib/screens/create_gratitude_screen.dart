@@ -3,6 +3,8 @@ import 'package:lottie/lottie.dart';
 import 'package:mpt_production/screens/gratitude_screen.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
+import '../constants/app_colors.dart';
+
 
 class CreateGratitudeScreen extends StatelessWidget {
   const CreateGratitudeScreen({super.key});
@@ -10,9 +12,9 @@ class CreateGratitudeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -20,14 +22,14 @@ class CreateGratitudeScreen extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Center(
           child: Text(
             "Create Gratitude",
             style: TextStyle(
-              color: Colors.purple,
+              color: AppColors.purple,
               fontWeight: FontWeight.bold,
               fontSize: 25,
             ),
@@ -41,14 +43,14 @@ class CreateGratitudeScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
 
       body: Center(
         child: Column(children: [
-          Text("Add a new Gratitude Here", style: TextStyle(color: Colors.blue,fontSize: 25,fontWeight: FontWeight.bold),),
+          Text("Add a new Gratitude Here", style: TextStyle(color: AppColors.blue,fontSize: 25,fontWeight: FontWeight.bold),),
           Lottie.asset("assets/json_animations/thank_you_animation.json",height: 200),
           SizedBox(height: 10,),
 
@@ -62,8 +64,8 @@ class CreateGratitudeScreen extends StatelessWidget {
 
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
-              foregroundColor: Colors.white,
+              backgroundColor: AppColors.blue,
+              foregroundColor: AppColors.white,
 
             ),
             child: Text("Done"),
@@ -86,16 +88,16 @@ Widget commonTextFiledGratitude (){
     padding: const EdgeInsets.all(8.0),
     child: Container(decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
-        color: Colors.black
+        color: AppColors.black
     ),child: Padding(
       padding: const EdgeInsets.all(8.0),
       child: Column(
         children: [
-          Align(alignment: Alignment.topLeft,child: Text("Write your Gratitude Here",style: TextStyle(color: Colors.white, fontSize: 25,fontWeight: FontWeight.bold))),
+          Align(alignment: Alignment.topLeft,child: Text("Write your Gratitude Here",style: TextStyle(color: AppColors.white, fontSize: 25,fontWeight: FontWeight.bold))),
           TextField(maxLines: 4,
             decoration: InputDecoration(
               hintText: "(example) I am grateful for my Dream Job That I have",
-              hintStyle: TextStyle(color: Colors.grey, fontSize: 25),
+              hintStyle: TextStyle(color: AppColors.grey, fontSize: 25),
             ),
           ),
 

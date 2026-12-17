@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import 'package:mpt_production/screens/vision_board_screen.dart';
 
+import '../constants/app_colors.dart';
 import 'home_screen.dart';
 
 class SelectedImageForVisionBoard extends StatelessWidget {
@@ -21,7 +22,7 @@ class SelectedImageForVisionBoard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -29,13 +30,13 @@ class SelectedImageForVisionBoard extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Text(
           "Selected Image for Health Vision Board",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontSize: 20,
           ),
@@ -48,7 +49,7 @@ class SelectedImageForVisionBoard extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -60,7 +61,7 @@ class SelectedImageForVisionBoard extends StatelessWidget {
               children: [
                 Text(
                   "Write your feelings for the Image you see",
-                  style: TextStyle(color: Colors.purple, fontSize: 20),
+                  style: TextStyle(color: AppColors.purple, fontSize: 20),
                 ),
                 Column(
                   children: [
@@ -68,13 +69,13 @@ class SelectedImageForVisionBoard extends StatelessWidget {
                       height: 250,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(15),
-                        color: Colors.purple,
+                        color: AppColors.purple,
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Container(
                           height: 200,
-                          decoration: BoxDecoration(color: Colors.white),
+                          decoration: BoxDecoration(color: AppColors.white),
                           child: Center(
                             child: assetImage.isEmpty ? Image.file(selectedImage!):Image.asset(assetImage),
                           ),
@@ -86,7 +87,7 @@ class SelectedImageForVisionBoard extends StatelessWidget {
                       controller: titleTextEditingController,
                       maxLines: 1,
                       decoration: InputDecoration(
-                        hint: Text("Title", style: TextStyle(color: Colors.grey)),
+                        hint: Text("Title", style: TextStyle(color: AppColors.grey)),
         
                         border: OutlineInputBorder(),
                       ),
@@ -97,7 +98,7 @@ class SelectedImageForVisionBoard extends StatelessWidget {
                       decoration: InputDecoration(
                         hint: Text(
                           "Write the TFAB for the image that you have selected",
-                          style: TextStyle(color: Colors.grey),
+                          style: TextStyle(color: AppColors.grey),
                         ),
         
                         border: OutlineInputBorder(),
@@ -114,8 +115,8 @@ class SelectedImageForVisionBoard extends StatelessWidget {
                                 Navigator.pop(context);
                               },
                               style: ElevatedButton.styleFrom(
-                                foregroundColor: Colors.white,
-                                backgroundColor: Colors.green,
+                                foregroundColor: AppColors.white,
+                                backgroundColor: AppColors.green,
                               ),
                               child: InkWell(
                                 onTap: ()async {
@@ -166,8 +167,8 @@ class SelectedImageForVisionBoard extends StatelessWidget {
                                 Navigator.pop(context);
                               },
                               style: ElevatedButton.styleFrom(
-                                foregroundColor: Colors.white,
-                                backgroundColor: Colors.red,
+                                foregroundColor: AppColors.white,
+                                backgroundColor: AppColors.red,
                               ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -196,8 +197,8 @@ class SelectedImageForVisionBoard extends StatelessWidget {
                             );
                           },
                           style: ElevatedButton.styleFrom(
-                            foregroundColor: Colors.white,
-                            backgroundColor: Colors.purple,
+                            foregroundColor: AppColors.white,
+                            backgroundColor: AppColors.purple,
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,

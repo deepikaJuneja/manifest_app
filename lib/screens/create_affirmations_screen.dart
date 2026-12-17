@@ -5,6 +5,8 @@ import 'package:mpt_production/models/app_constants.dart';
 import 'package:mpt_production/screens/affirmations_screen_one.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
+import '../constants/app_colors.dart';
+
 class CreateAffirmationsScreen extends StatelessWidget {
    CreateAffirmationsScreen({super.key});
   TextEditingController affirmationTxtEditingController = TextEditingController();
@@ -12,7 +14,7 @@ class CreateAffirmationsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
 
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       body: SingleChildScrollView(
         child: Center(
           child: Column(
@@ -25,12 +27,12 @@ class CreateAffirmationsScreen extends StatelessWidget {
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    icon: Icon(Icons.arrow_back, color: Colors.white),
+                    icon: Icon(Icons.arrow_back, color: AppColors.white),
                   ),
                   Text(
                     "Create Affirmation",
                     style: TextStyle(
-                      color: Colors.purple,
+                      color: AppColors.purple,
                       fontSize: 25,
                       fontWeight: FontWeight.bold,
                     ),
@@ -42,7 +44,7 @@ class CreateAffirmationsScreen extends StatelessWidget {
                         MaterialPageRoute(builder: (context) => HomeScreen()),
                       );
                     },
-                    icon: Icon(Icons.home, color: Colors.white),
+                    icon: Icon(Icons.home, color: AppColors.white),
                   ),
                 ],
               ),
@@ -57,12 +59,12 @@ class CreateAffirmationsScreen extends StatelessWidget {
                   FocusManager.instance.primaryFocus?.unfocus();
                 },
                 maxLines: 2,
-                style: TextStyle(color: Colors.white),
+                style: TextStyle(color: AppColors.white),
                 controller: affirmationTxtEditingController,
                 decoration: InputDecoration(
 
                   hintText:  "Type your Affirmation here manually...",
-                  hintStyle: TextStyle(color: Colors.grey),
+                  hintStyle: TextStyle(color: AppColors.grey),
                   border: OutlineInputBorder(),
                 ),
 
@@ -85,8 +87,8 @@ class CreateAffirmationsScreen extends StatelessWidget {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  foregroundColor: Colors.white,
+                  backgroundColor: AppColors.blue,
+                  foregroundColor: AppColors.white,
                 ),
                 child: Text("Done"),
               ),
@@ -94,7 +96,7 @@ class CreateAffirmationsScreen extends StatelessWidget {
               Text(
                 "Or choose from below pre-made affirmations :",
                 style: TextStyle(
-                  color: Colors.purple,
+                  color: AppColors.purple,
                   fontWeight: FontWeight.bold,
                   fontSize: 16,
                 ),
@@ -126,7 +128,7 @@ class CreateAffirmationsScreen extends StatelessWidget {
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(15),
-                          color: Colors.purple,
+                          color: AppColors.purple,
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -149,7 +151,7 @@ class CreateAffirmationsScreen extends StatelessWidget {
                                         .affirmationCategoryConstants[index]
                                         .affirmationCategoryName,
                                     style: TextStyle(
-                                      color: Colors.white,
+                                      color: AppColors.white,
                                       fontSize: 15,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -182,7 +184,7 @@ Widget stackPhoto() {
         child: Text(
           "Money Affirmations",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontSize: 30,
           ),

@@ -3,6 +3,8 @@ import 'package:mpt_production/models/app_constants.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 import 'package:mpt_production/screens/play_chapter_page.dart';
 
+import '../constants/app_colors.dart';
+
 class LearnPage extends StatelessWidget {
   const LearnPage({super.key});
 
@@ -10,7 +12,7 @@ class LearnPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -18,14 +20,14 @@ class LearnPage extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Center(
           child: Text(
             "Learn to Manifest",
             style: TextStyle(
-              color: Colors.purple,
+              color: AppColors.purple,
               fontWeight: FontWeight.bold,
               fontSize: 25,
             ),
@@ -39,11 +41,11 @@ class LearnPage extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.black,
       body: Center(
         child: Column(
           children: [
@@ -57,7 +59,7 @@ class LearnPage extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 5),
                       child: Container(
                         decoration: BoxDecoration(
-                          border: BoxBorder.all(color: Colors.grey),
+                          border: BoxBorder.all(color: AppColors.grey),
                           borderRadius: BorderRadius.circular(15),
                         ),
                         child: Padding(
@@ -80,7 +82,7 @@ class LearnPage extends StatelessWidget {
                               Text(
                                 AppConstants.courseChapterList[index].courseChapterName,
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.white,
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -91,8 +93,8 @@ class LearnPage extends StatelessWidget {
                                   Navigator.push(context, MaterialPageRoute(builder: (context)=>PlayChapterPage()));
                                 },
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.purple,
-                                  foregroundColor: Colors.white,
+                                  backgroundColor: AppColors.purple,
+                                  foregroundColor: AppColors.white,
                                 ),
                                 child: Text(
                                   "Start Session",
@@ -121,16 +123,16 @@ Widget proBanner() {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      Icon(Icons.workspace_premium, color: Colors.yellow),
+      Icon(Icons.workspace_premium, color: AppColors.yellow),
       Text(
         "ONLY FOR PRO MEMBERS",
         style: TextStyle(
-          color: Colors.white,
+          color: AppColors.white,
           fontWeight: FontWeight.bold,
           fontSize: 20,
         ),
       ),
-      Icon(Icons.workspace_premium, color: Colors.yellow),
+      Icon(Icons.workspace_premium, color: AppColors.yellow),
     ],
   );
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
+import '../constants/app_colors.dart';
+
 class NotificationsPage extends StatelessWidget {
   const NotificationsPage({super.key});
 
@@ -8,7 +10,7 @@ class NotificationsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -16,14 +18,14 @@ class NotificationsPage extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Center(
           child: Text(
             "Notifications",
             style: TextStyle(
-              color: Colors.white,
+              color: AppColors.white,
               fontWeight: FontWeight.bold,
               fontSize: 25,
             ),
@@ -37,12 +39,12 @@ class NotificationsPage extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
-      backgroundColor: Colors.black,
-      body: Center(child: Text("Notifications",style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),),),
+      backgroundColor: AppColors.black,
+      body: Center(child: Text("Notifications",style: TextStyle(color: AppColors.white, fontWeight: FontWeight.bold),),),
     );
   }
 }

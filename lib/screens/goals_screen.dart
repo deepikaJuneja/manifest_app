@@ -4,15 +4,17 @@ import 'package:mpt_production/screens/create_goals.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 import 'package:mpt_production/screens/manifest_goals.dart';
 
+import '../constants/app_colors.dart';
+
 class GoalsScreen extends StatelessWidget {
   const GoalsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -20,13 +22,13 @@ class GoalsScreen extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Text(
           "Goals",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontSize: 20,
           ),
@@ -39,7 +41,7 @@ class GoalsScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -48,7 +50,7 @@ class GoalsScreen extends StatelessWidget {
           children: [
             Text(
               "Create or Choose your Goal and start Manifesting",
-              style: TextStyle(color: Colors.blue),
+              style: TextStyle(color: AppColors.blue),
             ),
 
             InkWell(onTap: (){
@@ -84,8 +86,8 @@ class GoalsScreen extends StatelessWidget {
             MaterialPageRoute(builder: (context) => CreateGoals()),
           );
         },
-        foregroundColor: Colors.white,
-        backgroundColor: Colors.purple,
+        foregroundColor: AppColors.white,
+        backgroundColor: AppColors.purple,
         child: Icon(Icons.add),
       ),
     );
@@ -100,7 +102,7 @@ Widget commonTile({required String myGoal, required String actionToAchieve}) {
     child: Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.black,
+        color: AppColors.black,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(
@@ -110,7 +112,7 @@ Widget commonTile({required String myGoal, required String actionToAchieve}) {
             Text(
               myGoal,
               style: TextStyle(
-                color: Colors.white,
+                color: AppColors.white,
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
               ),
@@ -119,7 +121,7 @@ Widget commonTile({required String myGoal, required String actionToAchieve}) {
             Text(
               actionToAchieve,
               style: TextStyle(
-                color: Colors.white,
+                color: AppColors.white,
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
               ),

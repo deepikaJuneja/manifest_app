@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
+import '../constants/app_colors.dart';
+
 class HistoryMessagesSentToUniverse extends StatelessWidget {
   const HistoryMessagesSentToUniverse({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -17,13 +19,13 @@ class HistoryMessagesSentToUniverse extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Text(
           "Sent Messages to the Universe",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontSize: 20,
           ),
@@ -36,7 +38,7 @@ class HistoryMessagesSentToUniverse extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -83,13 +85,13 @@ required String messageSentToTheUniverse}){
             children: [
               Container(
                 width: double.infinity,
-                decoration: BoxDecoration(color: Colors.blue.shade50),
+                decoration: BoxDecoration(color: AppColors.blue50),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(dayAndTime),
-                      IconButton(onPressed: (){}, icon: Icon(Icons.delete,color: Colors.red,))
+                      IconButton(onPressed: (){}, icon: Icon(Icons.delete,color: AppColors.red,))
                     ],
                   ),
                 ),
@@ -97,7 +99,7 @@ required String messageSentToTheUniverse}){
 
               Container(
                 width: double.infinity,
-                decoration: BoxDecoration(color: Colors.white),
+                decoration: BoxDecoration(color: AppColors.white),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Text(

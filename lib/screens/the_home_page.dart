@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import 'package:mpt_production/models/app_constants.dart';
 import 'package:mpt_production/screens/learn_page.dart';
 
+import '../constants/app_colors.dart';
+
 
 class TheHomePage extends StatefulWidget {
   const TheHomePage({super.key});
@@ -48,9 +50,9 @@ class _TheHomePageState extends State<TheHomePage> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  Color(0xFF6B46C1),
-                  Color(0xFF4F46E5),
-                  Color(0xFF2563EB),
+                  AppColors.purple_gradient,
+                  AppColors.indigo_gradient,
+                  AppColors.blue_gradient,
                 ],
                 // purple , indigo , blue
               ),
@@ -74,13 +76,13 @@ class _TheHomePageState extends State<TheHomePage> {
                           Text(
                             "21",
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AppColors.white,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Text(
                             " Used Days",
-                            style: TextStyle(color: Colors.white),
+                            style: TextStyle(color: AppColors.white),
                           ),
                         ],
                       ),
@@ -92,7 +94,7 @@ class _TheHomePageState extends State<TheHomePage> {
                   alignment: AlignmentGeometry.topLeft,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 15),
-                    child: Text(getFormattedDateTime(), style: TextStyle(color: Colors.white),),
+                    child: Text(getFormattedDateTime(), style: TextStyle(color: AppColors.white),),
                   ),
                 ),
                 SizedBox(height: 5),
@@ -101,10 +103,10 @@ class _TheHomePageState extends State<TheHomePage> {
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Color(0xFFF3E5F5).withAlpha(200),
+                      color: AppColors.light_purple.withAlpha(200),
                       borderRadius: BorderRadius.circular(15),
                       border: Border.all(
-                        color: Colors.purple.shade400,
+                        color: AppColors.purple400,
                         width: 3,
                       ),
                     ),
@@ -116,7 +118,7 @@ class _TheHomePageState extends State<TheHomePage> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Colors.purple.shade900,
+                            color: AppColors.purple900,
                           ),
                         ),
 
@@ -151,11 +153,11 @@ class _TheHomePageState extends State<TheHomePage> {
                                       borderRadius: BorderRadius.circular(15),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.purple.shade500,
+                                          color: AppColors.purple,
                                           blurRadius: 15,
                                         ),
                                       ],
-                                      color: Colors.white,
+                                      color: AppColors.white,
                                     ),
                                     child: Padding(
                                       padding: const EdgeInsets.all(5),
@@ -165,7 +167,7 @@ class _TheHomePageState extends State<TheHomePage> {
                                         children: [
                                           Container(
                                             decoration: BoxDecoration(
-                                              color: Color(0xFFF3E5F5),
+                                              color: AppColors.light_purple,
                                               borderRadius:
                                               BorderRadius.circular(16),
                                             ),
@@ -188,7 +190,7 @@ class _TheHomePageState extends State<TheHomePage> {
                                                 .toolConstants[index]
                                                 .toolName,
                                             style: TextStyle(
-                                              color: Colors.purple.shade900,
+                                              color: AppColors.purple900,
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
@@ -242,17 +244,17 @@ Widget dailyDoseOfInspiration({
       children: [
         Text(
           " Your daily dose of inspiration",
-          style: TextStyle(color: Colors.white, fontSize: 17),
+          style: TextStyle(color: AppColors.white, fontSize: 17),
         ),
         Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [Colors.purpleAccent.shade400, Colors.purple.shade900],
+              colors: [AppColors.purple400, AppColors.purple900],
             ),
-            border: Border.all(color: Color(0xFFB8860B), width: 3),
+            border: Border.all(color: AppColors.golden_shade, width: 3),
             boxShadow: [
               BoxShadow(
-                color: Color(0xFFB8860B),
+                color: AppColors.golden_shade,
                 blurRadius: 15,
                 offset: Offset(0, 5),
               ),
@@ -266,7 +268,7 @@ Widget dailyDoseOfInspiration({
                 Text(
                   quote,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -278,7 +280,7 @@ Widget dailyDoseOfInspiration({
                     Text(
                       "-",
                       style: TextStyle(
-                        color: Color(0xFFB8860B),
+                        color: AppColors.golden_shade,
                         fontSize: 18,
                         fontWeight: FontWeight.normal,
                       ),
@@ -286,7 +288,7 @@ Widget dailyDoseOfInspiration({
                     Text(
                       authorName,
                       style: TextStyle(
-                        color: Colors.yellow,
+                        color: AppColors.yellow,
                         fontSize: 18,
                         fontWeight: FontWeight.normal,
                       ),
@@ -298,9 +300,9 @@ Widget dailyDoseOfInspiration({
                   child: IconButton(
                     onPressed: () {},
                     style: ButtonStyle(
-                      backgroundColor: WidgetStatePropertyAll(Colors.black12),
+                      backgroundColor: WidgetStatePropertyAll(AppColors.black12),
                     ),
-                    icon: Icon(Icons.share, color: Colors.white),
+                    icon: Icon(Icons.share, color: AppColors.white),
                   ),
                 ),
               ],
@@ -322,7 +324,7 @@ Widget welcomeUserMessage() {
       child: Text(
         "Welcome, Sanjay",
         style: TextStyle(
-          color: Colors.white,
+          color: AppColors.white,
           fontSize: 19,
           fontWeight: FontWeight.bold,
         ),
@@ -338,7 +340,7 @@ Widget commonLearnTitle({required String learnTitle}) {
     style: TextStyle(
       fontSize: 20,
       fontWeight: FontWeight.bold,
-      color: Colors.white,
+      color: AppColors.white,
     ),
   );
 }
@@ -350,7 +352,7 @@ Widget courseThumbnail({required VoidCallback navigateToLearn}) {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          border: BoxBorder.all(color: Colors.grey.shade800, width: 6),
+          border: BoxBorder.all(color: AppColors.grey800, width: 6),
         ),
         child: Image.asset(
           "assets/course_images/thumbnailforcourse.png",
@@ -369,7 +371,7 @@ Widget drawerItemSingle({
   return Container(
     width: double.infinity,
     decoration: BoxDecoration(
-      color: Colors.black,
+      color: AppColors.black,
       borderRadius: BorderRadius.circular(15),
     ),
     child: Padding(
@@ -377,10 +379,10 @@ Widget drawerItemSingle({
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(itemName, style: TextStyle(color: Colors.white, fontSize: 16)),
+          Text(itemName, style: TextStyle(color: AppColors.white, fontSize: 16)),
           IconButton(
             onPressed: drawerIconCallback,
-            icon: Icon(itemIcon, color: Colors.blue),
+            icon: Icon(itemIcon, color: AppColors.blue),
           ),
         ],
       ),
@@ -396,7 +398,7 @@ Widget setPreferenceItemSingle({
   return Container(
     width: double.infinity,
     decoration: BoxDecoration(
-      color: Colors.black,
+      color: AppColors.black,
       borderRadius: BorderRadius.circular(15),
     ),
     child: Padding(
@@ -404,10 +406,10 @@ Widget setPreferenceItemSingle({
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(itemName, style: TextStyle(color: Colors.white, fontSize: 16)),
+          Text(itemName, style: TextStyle(color: AppColors.white, fontSize: 16)),
           IconButton(
             onPressed: drawerIconCallback,
-            icon: Icon(itemIcon, color: Colors.blue),
+            icon: Icon(itemIcon, color: AppColors.blue),
           ),
         ],
       ),
@@ -419,7 +421,7 @@ Widget setPreferenceFullDrawerItem() {
   return Container(
     width: double.infinity,
     decoration: BoxDecoration(
-      color: Colors.black,
+      color: AppColors.black,
       borderRadius: BorderRadius.circular(15),
     ),
     child: Column(
@@ -427,7 +429,7 @@ Widget setPreferenceFullDrawerItem() {
         Text(
           "Set Preferences",
           style: TextStyle(
-            color: Colors.blue,
+            color: AppColors.blue,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -456,15 +458,15 @@ Widget happyManifestingContainer() {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 10),
     child: Container(
-      decoration: BoxDecoration(color: Colors.black),
+      decoration: BoxDecoration(color: AppColors.black),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Icon(Icons.auto_awesome, color: Colors.yellow),
-            Text("Happy Manifesting", style: TextStyle(color: Colors.yellow)),
-            Icon(Icons.auto_awesome, color: Colors.yellow),
+            Icon(Icons.auto_awesome, color: AppColors.yellow),
+            Text("Happy Manifesting", style: TextStyle(color: AppColors.yellow)),
+            Icon(Icons.auto_awesome, color: AppColors.yellow),
           ],
         ),
       ),

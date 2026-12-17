@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
+import '../constants/app_colors.dart';
 import '../models/app_constants.dart';
 import 'affirmations_screen_one.dart';
 import 'create_affirmations_screen.dart';
@@ -75,7 +76,7 @@ class RelationshipAffirmationsList extends StatelessWidget {
                   ),
                 );
               },
-              icon: Icon(Icons.done, color: Colors.green, size: 40),
+              icon: Icon(Icons.done, color: AppColors.green, size: 40),
             ),
           ],
         ),

@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+
+class AppIcons {
+  static const IconData back = Icons.arrow_back;
+  static const IconData home = Icons.home;
+  static const IconData add = Icons.add;
+  static const IconData done = Icons.done;
+  static const IconData delete = Icons.delete;
+  static const IconData live_tv = Icons.live_tv;
+  static const IconData book = Icons.book;
+  static const IconData chat = Icons.chat;
+  static const IconData share = Icons.share;
+  static const IconData star = Icons.star;
+  static const IconData logout = Icons.logout;
+  static const IconData toggle_off = Icons.toggle_off;
+  static const IconData auto_awesome = Icons.auto_awesome;
+  static const IconData watch_later = Icons.watch_later_outlined;
+  static const IconData mark_chat_read = Icons.mark_chat_read;
+  static const IconData local_library = Icons.local_library_rounded;
+  static const IconData workspace_premium = Icons.workspace_premium;
+  static const IconData notifications_sharp = Icons.notifications_sharp;
+  static const IconData edit_calendar = Icons.edit_calendar_rounded;
+  static const IconData my_library_book = Icons.my_library_books_outlined;
+  static const IconData today = Icons.today;
+  static const IconData save = Icons.save;
+  static const IconData circle = Icons.circle;
+  static const IconData search = Icons.search;
+  static const IconData clear = Icons.clear;
+  static const IconData sunny = Icons.sunny;
+  static const IconData send = Icons.send;
+  static const IconData person = Icons.person;
+  static const IconData email = Icons.email_outlined;
+  static const IconData lock = Icons.lock_outline;
+  static const IconData visibility = Icons.visibility;
+  static const IconData visibility_off = Icons.visibility_off;
+  static const IconData cancel = Icons.cancel;
+  static const IconData image = Icons.image;
+  static const IconData upload = Icons.upload;
+
+
+  static const String meditation = "assets/json_animations/Meditation.json";
+  static const String affirmation = "assets/course_images/money_affirmations_pic.png";
+  static const String planning_animation = "assets/json_animations/planning_animation.json";
+  static const String thank_you_animation = "assets/json_animations/thank_you_animation.json";
+  static const String money_manifestation = "assets/guided_visualisation/guided_visualisation_money_manifestation.png";
+  static const String dream_home = "assets/guided_visualisation/guided_visualisation_dream_home.png";
+  static const String dream_health = "assets/guided_visualisation/guided_visualisation_dream_health.png";
+  static const String woman = "assets/icons/woman.png";
+  static const String chapter_one = "assets/video_course_images/chapter_one.png";
+  static const String thumbnailforcourse = "assets/course_images/thumbnailforcourse.png";
+  static const String meditation_man = "assets/guided_meditation/meditation_man_vid1.png";
+  static const String meditation_women = "assets/guided_meditation/meditation_woman_vid2.png";
+  static const String google = "assets/google.png";
+  static const String facebook = "assets/facebook.png";
+  static const String new_logo = 'assets/new_logo.png';
+  static const String fire = 'assets/icons/fire.png';
+  static const String supporting_coworkers = "assets/vision_board_images/career_visualisation_images/supporting_coworkers.jpg";
+  static const String leading_team = "assets/vision_board_images/career_visualisation_images/leading_the_team.jpg";
+  static const String getting_offer = "assets/vision_board_images/career_visualisation_images/getting_offers.jpg";
+}

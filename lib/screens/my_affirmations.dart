@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mpt_production/screens/create_affirmations_screen.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
+import '../constants/app_colors.dart';
+
 class MyAffirmations extends StatefulWidget {
   const MyAffirmations({super.key});
 
@@ -15,9 +17,9 @@ class _MyAffirmationsState extends State<MyAffirmations> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -25,13 +27,13 @@ class _MyAffirmationsState extends State<MyAffirmations> {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Text(
           "My Affirmations",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontSize: 20,
           ),
@@ -44,7 +46,7 @@ class _MyAffirmationsState extends State<MyAffirmations> {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -57,19 +59,19 @@ class _MyAffirmationsState extends State<MyAffirmations> {
               SizedBox(height: 30),
               Text(
                 "My Affirmations",
-                style: TextStyle(color: Colors.purple, fontSize: 35),
+                style: TextStyle(color: AppColors.purple, fontSize: 35),
               ),
               SizedBox(height: 30),
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(50),
-                  color: Colors.black,
+                  color: AppColors.black,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(20.0),
                   child: Text(
                     "Speak your Affirmations out loud. Then feel the emotions of already having it.",
-                    style: TextStyle(color: Colors.grey, fontSize: 16),
+                    style: TextStyle(color: AppColors.grey, fontSize: 16),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -79,7 +81,7 @@ class _MyAffirmationsState extends State<MyAffirmations> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(15),
                   gradient: LinearGradient(
-                    colors: [Colors.indigo.shade300, Colors.purple.shade100],
+                    colors: [AppColors.indigo300, AppColors.purple100],
                   ),
                 ),
                 child: Padding(
@@ -94,7 +96,7 @@ class _MyAffirmationsState extends State<MyAffirmations> {
                           child: Text(
                             "I am a magnet for wealth and prosperity",
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AppColors.white,
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
@@ -118,8 +120,8 @@ class _MyAffirmationsState extends State<MyAffirmations> {
                               Navigator.push(context, MaterialPageRoute(builder: (context)=>CreateAffirmationsScreen()));
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.yellow,
-                              foregroundColor: Colors.purple
+                              backgroundColor: AppColors.yellow,
+                              foregroundColor: AppColors.purple
                             ),
                             icon: Icon(
                               Icons.edit_calendar_rounded,
@@ -136,8 +138,8 @@ class _MyAffirmationsState extends State<MyAffirmations> {
                       ElevatedButton.icon(
                         onPressed: () {},
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.orange,
-                          foregroundColor: Colors.purple
+                          backgroundColor: AppColors.orange,
+                          foregroundColor: AppColors.purple
                         ),
                         icon: Icon(Icons.delete),
                         label: Text(
@@ -161,7 +163,7 @@ class _MyAffirmationsState extends State<MyAffirmations> {
                   });
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple,
+                  backgroundColor: AppColors.purple,
                   shape: CircleBorder(),
                 ),
                 child: Padding(
@@ -169,7 +171,7 @@ class _MyAffirmationsState extends State<MyAffirmations> {
                   child: Text(
                     "$initialCount",
                     style: TextStyle(
-                      color: Colors.white,
+                      color: AppColors.white,
                       fontSize: 110,
                       fontWeight: FontWeight.bold,
                     ),

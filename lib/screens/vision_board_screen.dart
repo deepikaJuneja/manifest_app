@@ -10,6 +10,7 @@ import 'package:mpt_production/screens/vision_board_career_add.dart';
 import 'package:mpt_production/screens/vision_board_life_goals_add.dart';
 import 'package:mpt_production/screens/vision_board_view.dart';
 
+import '../constants/app_colors.dart';
 import 'home_screen.dart';
 
 class VisionBoardScreen extends StatelessWidget {
@@ -19,7 +20,7 @@ class VisionBoardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -27,13 +28,13 @@ class VisionBoardScreen extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Text(
           "Vision Board",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontSize: 20,
           ),
@@ -46,7 +47,7 @@ class VisionBoardScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -59,7 +60,7 @@ class VisionBoardScreen extends StatelessWidget {
                 child: Text(
                   "Visualize your dreams and manifest your reality",
                   style: TextStyle(
-                    color: Colors.purple,
+                    color: AppColors.purple,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
@@ -91,7 +92,7 @@ class VisionBoardScreen extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: Text(
                               AppConstants.visionBoardCategories[index],
-                              style: TextStyle(color: Colors.purple),
+                              style: TextStyle(color: AppColors.purple),
                             ),
                           ),
                         ),
@@ -119,7 +120,7 @@ class VisionBoardScreen extends StatelessWidget {
                 categoryOfVisionBoard: "Career",
                 numberOfImages: "11 Images",
                 timeAgo: "1 Week Ago",
-                bgColor: Colors.green,
+                bgColor: AppColors.green,
               ),
               visionBoardImageCollection(
                 navigateToVisionBoardAddToSpecificCategory: () {
@@ -129,7 +130,7 @@ class VisionBoardScreen extends StatelessWidget {
                 categoryOfVisionBoard: "Life Goal",
                 numberOfImages: "12 Images",
                 timeAgo: "2 Week Ago",
-                bgColor: Colors.purple,
+                bgColor: AppColors.purple,
               ),
               visionBoardImageCollection(
                 navigateToVisionBoardAddToSpecificCategory: () {},
@@ -137,7 +138,7 @@ class VisionBoardScreen extends StatelessWidget {
                 categoryOfVisionBoard: "Health",
                 numberOfImages: "15 Images",
                 timeAgo: "3 Week Ago",
-                bgColor: Colors.blue,
+                bgColor: AppColors.blue,
               ),
               visionBoardImageCollection(
                 navigateToVisionBoardAddToSpecificCategory: () {},
@@ -145,7 +146,7 @@ class VisionBoardScreen extends StatelessWidget {
                 categoryOfVisionBoard: "Relations",
                 numberOfImages: "10 Images",
                 timeAgo: "4 Week Ago",
-                bgColor: Colors.pink,
+                bgColor: AppColors.pink,
               ),
               visionBoardImageCollection(
                 navigateToVisionBoardAddToSpecificCategory: () {},
@@ -153,7 +154,7 @@ class VisionBoardScreen extends StatelessWidget {
                 categoryOfVisionBoard: "Career",
                 numberOfImages: "10 Images",
                 timeAgo: "1 Week Ago",
-                bgColor: Colors.cyan,
+                bgColor: AppColors.cyan,
               ),
             ],
           ),
@@ -170,14 +171,14 @@ Widget createVisionBoardContainer() {
       height: 120,
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [Colors.purple, Colors.blue.shade900, Colors.indigo.shade900],
+          colors: [AppColors.purple, AppColors.blue900, AppColors.indigo900],
         ),
         borderRadius: BorderRadius.circular(15),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.add, size: 40, color: Colors.white),
+          Icon(Icons.add, size: 40, color: AppColors.white),
           SizedBox(width: 20),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -185,14 +186,14 @@ Widget createVisionBoardContainer() {
               Text(
                 "Create New Vision Board",
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppColors.white,
                   fontSize: 25,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
                 "Start manifesting your dreams with images",
-                style: TextStyle(color: Colors.white),
+                style: TextStyle(color: AppColors.white),
               ),
             ],
           ),
@@ -216,9 +217,9 @@ Widget visionBoardImageCollection({
         padding: const EdgeInsets.symmetric(horizontal: 15),
         child: Container(
           decoration: BoxDecoration(
-            border: BoxBorder.all(color: Colors.grey),
+            border: BoxBorder.all(color: AppColors.grey),
 
-            boxShadow: [BoxShadow(spreadRadius: 1, color: Colors.grey)],
+            boxShadow: [BoxShadow(spreadRadius: 1, color: AppColors.grey)],
           ),
 
           child: Padding(
@@ -232,18 +233,18 @@ Widget visionBoardImageCollection({
                   child: Column(
                     mainAxisAlignment: .center,
                     children: [
-                      Icon(Icons.image, color: Colors.white, size: 50),
+                      Icon(Icons.image, color: AppColors.white, size: 50),
                       SizedBox(height: 10),
                       Text(
                         numberOfImages,
-                        style: TextStyle(color: Colors.white, fontSize: 30),
+                        style: TextStyle(color: AppColors.white, fontSize: 30),
                       ),
                     ],
                   ),
                 ),
                 Container(
                   width: double.infinity,
-                  decoration: BoxDecoration(color: Colors.white),
+                  decoration: BoxDecoration(color: AppColors.white),
                   child: Column(
                     children: [
                       SizedBox(height: 10),
@@ -257,15 +258,15 @@ Widget visionBoardImageCollection({
 
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(20),
-                                color: Colors.purple.shade50,
+                                color: AppColors.purple50,
                               ),
                               child: Text(
                                 categoryOfVisionBoard,
                                 textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.purple),
+                                style: TextStyle(color: AppColors.purple),
                               ),
                             ),
-                            Text(timeAgo, style: TextStyle(color: Colors.grey)),
+                            Text(timeAgo, style: TextStyle(color: AppColors.grey)),
                           ],
                         ),
                       ),
@@ -305,13 +306,13 @@ Widget visionBoardImageCollection({
                             width: double.infinity,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(5),
-                              color: Colors.deepPurple,
+                              color: AppColors.deepPurple,
                             ),
                             child: Center(
                               child: Text(
                                 "View Board",
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.white,
                                   fontSize: 18,
                                 ),
                               ),
@@ -330,13 +331,13 @@ Widget visionBoardImageCollection({
                             width: double.infinity,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(5),
-                              color: Colors.purple,
+                              color: AppColors.purple,
                             ),
                             child: Center(
                               child: Text(
                                 "+ Add more Images to this Vision Board",
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.white,
                                   fontSize: 17,
                                 ),
                               ),

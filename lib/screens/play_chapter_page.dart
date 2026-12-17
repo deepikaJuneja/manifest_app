@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
+import '../constants/app_colors.dart';
+
 class PlayChapterPage extends StatelessWidget {
   const PlayChapterPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -17,14 +19,14 @@ class PlayChapterPage extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Center(
           child: Text(
             "Class in Progress",
             style: TextStyle(
-              color: Colors.purple,
+              color: AppColors.purple,
               fontWeight: FontWeight.bold,
               fontSize: 25,
             ),
@@ -38,7 +40,7 @@ class PlayChapterPage extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -51,11 +53,11 @@ class PlayChapterPage extends StatelessWidget {
 
           ),child: Image.asset("assets/video_course_images/chapter_one.png"),),
           SizedBox(height: 10,),
-          Text("Introduction : Learn what the Manifestation is",textAlign: .center, style: TextStyle(color: Colors.white,fontSize: 20),),
+          Text("Introduction : Learn what the Manifestation is",textAlign: .center, style: TextStyle(color: AppColors.white,fontSize: 20),),
           SizedBox(height: 10,),
-          ElevatedButton(onPressed: (){}, style: ElevatedButton.styleFrom(backgroundColor: Colors.purple,foregroundColor: Colors.white),child: Text("PAUSE/RESUME",style: TextStyle(fontSize: 20),)),
+          ElevatedButton(onPressed: (){}, style: ElevatedButton.styleFrom(backgroundColor: AppColors.purple,foregroundColor: AppColors.white),child: Text("PAUSE/RESUME",style: TextStyle(fontSize: 20),)),
           SizedBox(height: 10,),
-          ElevatedButton(onPressed: (){}, style: ElevatedButton.styleFrom(backgroundColor: Colors.purple,foregroundColor: Colors.white),child: Text("END SESSION",style: TextStyle(fontSize: 20),)),
+          ElevatedButton(onPressed: (){}, style: ElevatedButton.styleFrom(backgroundColor: AppColors.purple,foregroundColor: AppColors.white),child: Text("END SESSION",style: TextStyle(fontSize: 20),)),
         ],
         ),
       ),

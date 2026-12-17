@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mpt_production/models/app_constants.dart';
 
+import '../constants/app_colors.dart';
 import 'home_screen.dart';
 
 class CreateNewVisionBoard extends StatelessWidget {
@@ -10,7 +11,7 @@ class CreateNewVisionBoard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -18,13 +19,13 @@ class CreateNewVisionBoard extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Text(
           "Create Vision Board",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontSize: 20,
           ),
@@ -37,7 +38,7 @@ class CreateNewVisionBoard extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -45,7 +46,7 @@ class CreateNewVisionBoard extends StatelessWidget {
         children: [
           Text(
             "Choose from the Vision Board Category",
-            style: TextStyle(color: Colors.purple, fontSize: 20),
+            style: TextStyle(color: AppColors.purple, fontSize: 20),
           ),
           SizedBox(
             height: 400,
@@ -96,13 +97,13 @@ class CreateNewVisionBoard extends StatelessWidget {
             child: Container(
               height: 100,
               decoration: BoxDecoration(
-                color: Colors.purple,
+                color: AppColors.purple,
                 borderRadius: BorderRadius.circular(15),
               ),
               child: Center(
                 child: Text(
                   "Upgrade to PRO version for adding more than one Vision Board",
-                  style: TextStyle(color: Colors.white, fontSize: 20),
+                  style: TextStyle(color: AppColors.white, fontSize: 20),
                   textAlign: TextAlign.center,
                 ),
               ),

@@ -1,10 +1,13 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:mpt_production/features/auth/screen/auth_screen.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
 import 'package:mpt_production/screens/journal_screen.dart';
 import 'package:mpt_production/screens/my_login_signup_page.dart';
 import 'package:mpt_production/screens/the_home_page.dart';
+import 'features/auth/screen/social_media_button.dart';
 import 'firebase_options.dart';
 
 
@@ -12,7 +15,11 @@ void main() async {
 
 WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(const MyApp());
+
+
+  //await FirebaseAuth.instance.signInAnonymously();
+
+runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -42,7 +49,8 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: MyLoginSignupPage()
+      home: HomeScreen(),//SocialMediaButton(),//MyLoginSignupPage()
+      // AuthScreen()//
     );
   }
 }

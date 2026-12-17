@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
+import '../constants/app_colors.dart';
+
 class HoponoponoScreen extends StatefulWidget {
   const HoponoponoScreen({super.key});
 
@@ -37,9 +39,9 @@ class _HoponoponoScreenState extends State<HoponoponoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -47,14 +49,14 @@ class _HoponoponoScreenState extends State<HoponoponoScreen> {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Center(
           child: Text(
             "Practice Ho'oponopono",
             style: TextStyle(
-              color: Colors.purple,
+              color: AppColors.purple,
               fontWeight: FontWeight.bold,
               fontSize: 25,
             ),
@@ -68,7 +70,7 @@ class _HoponoponoScreenState extends State<HoponoponoScreen> {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -78,7 +80,7 @@ class _HoponoponoScreenState extends State<HoponoponoScreen> {
           children: [
             SizedBox(height: 30,),
             Text("Healing and purification for Manifestation",style: TextStyle(
-              color: Colors.blue,fontSize: 18
+              color: AppColors.blue,fontSize: 18
             ),),
             SizedBox(height: 10,),
             Container(
@@ -86,14 +88,14 @@ class _HoponoponoScreenState extends State<HoponoponoScreen> {
               width: double.infinity,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(15),
-                color: Colors.black,
+                color: AppColors.black,
               ),
               child: Center(
                 child: Text(
                   phrases[index],
                   style: const TextStyle(
                     fontSize: 40,
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -106,7 +108,7 @@ class _HoponoponoScreenState extends State<HoponoponoScreen> {
               "Count of Repetitions: $count",
               style: const TextStyle(
                 fontSize: 20,
-                color: Colors.white,
+                color: AppColors.white,
               ),
             ),
 
@@ -115,8 +117,8 @@ class _HoponoponoScreenState extends State<HoponoponoScreen> {
             ElevatedButton(
               onPressed: nextPhrase,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.purple,
-                  foregroundColor: Colors.white,
+                backgroundColor: AppColors.purple,
+                  foregroundColor: AppColors.white,
                 padding: const EdgeInsets.symmetric(
                     horizontal: 40, vertical: 15),
               ),

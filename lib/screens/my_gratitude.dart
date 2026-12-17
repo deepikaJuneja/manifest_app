@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mpt_production/screens/create_gratitude_screen.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
+import '../constants/app_colors.dart';
+
 class MyGratitude extends StatefulWidget {
   const MyGratitude({super.key});
 
@@ -16,9 +18,9 @@ class _MyGratitudeState extends State<MyGratitude> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -26,14 +28,14 @@ class _MyGratitudeState extends State<MyGratitude> {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Center(
           child: Text(
             "My Gratitude",
             style: TextStyle(
-              color: Colors.purple,
+              color: AppColors.purple,
               fontWeight: FontWeight.bold,
               fontSize: 25,
             ),
@@ -47,7 +49,7 @@ class _MyGratitudeState extends State<MyGratitude> {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -59,19 +61,19 @@ class _MyGratitudeState extends State<MyGratitude> {
               SizedBox(height: 30),
               Text(
                 "My Gratitude",
-                style: TextStyle(color: Colors.purple, fontSize: 35),
+                style: TextStyle(color: AppColors.purple, fontSize: 35),
               ),
               SizedBox(height: 30),
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(50),
-                  color: Colors.black,
+                  color: AppColors.black,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(20.0),
                   child: Text(
                     "Speak your Gratitude out loud. Then feel the emotions of being grateful",
-                    style: TextStyle(color: Colors.grey, fontSize: 16),
+                    style: TextStyle(color: AppColors.grey, fontSize: 16),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -81,7 +83,7 @@ class _MyGratitudeState extends State<MyGratitude> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(15),
                   gradient: LinearGradient(
-                    colors: [Colors.indigo.shade300, Colors.purple.shade100],
+                    colors: [AppColors.indigo300, AppColors.purple100],
                   ),
                 ),
                 child: Padding(
@@ -96,7 +98,7 @@ class _MyGratitudeState extends State<MyGratitude> {
                           child: Text(
                             "I am grateful for the new opportunities that today brings",
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AppColors.white,
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
@@ -120,8 +122,8 @@ class _MyGratitudeState extends State<MyGratitude> {
                               Navigator.push(context, MaterialPageRoute(builder: (context)=>CreateGratitudeScreen()));
                             },
                             style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.yellow,
-                                foregroundColor: Colors.purple
+                                backgroundColor: AppColors.yellow,
+                                foregroundColor: AppColors.purple
                             ),
                             icon: Icon(
                               Icons.edit_calendar_rounded,
@@ -138,8 +140,8 @@ class _MyGratitudeState extends State<MyGratitude> {
                       ElevatedButton.icon(
                         onPressed: () {},
                         style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.orange,
-                            foregroundColor: Colors.purple
+                            backgroundColor: AppColors.orange,
+                            foregroundColor: AppColors.purple
                         ),
                         icon: Icon(Icons.delete),
                         label: Text(
@@ -163,7 +165,7 @@ class _MyGratitudeState extends State<MyGratitude> {
                   });
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple,
+                  backgroundColor: AppColors.purple,
                   shape: CircleBorder(),
                 ),
                 child: Padding(
@@ -171,7 +173,7 @@ class _MyGratitudeState extends State<MyGratitude> {
                   child: Text(
                     "$initialCount",
                     style: TextStyle(
-                      color: Colors.white,
+                      color: AppColors.white,
                       fontSize: 110,
                       fontWeight: FontWeight.bold,
                     ),

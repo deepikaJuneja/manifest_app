@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:mpt_production/models/app_constants.dart';
 
+import '../constants/app_colors.dart';
 import 'affirmations_screen_one.dart';
 import 'create_affirmations_screen.dart';
 
@@ -58,7 +59,7 @@ class MoneyAffirmationsList extends StatelessWidget {
           children: [
             IconButton(onPressed: (){
               Navigator.push(context, MaterialPageRoute(builder: (context)=>AffirmationsScreenOne()));
-            }, icon: Icon(Icons.done,color: Colors.green,size: 40,))
+            }, icon: Icon(Icons.done,color: AppColors.green,size: 40,))
           ],
         ),),
 

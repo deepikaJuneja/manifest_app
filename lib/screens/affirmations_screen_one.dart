@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:mpt_production/screens/create_affirmations_screen.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
+import '../constants/app_colors.dart';
+
 class AffirmationsScreenOne extends StatelessWidget {
   AffirmationsScreenOne({super.key});
   FirebaseFirestore firestore = FirebaseFirestore.instance;
@@ -10,9 +12,9 @@ class AffirmationsScreenOne extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -20,13 +22,13 @@ class AffirmationsScreenOne extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Text(
           "Affirmations",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontSize: 20,
           ),
@@ -39,7 +41,7 @@ class AffirmationsScreenOne extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -71,7 +73,7 @@ class AffirmationsScreenOne extends StatelessWidget {
                     title: Text(
                       snapshot.data!.docs[index]["affirmationTxt"],
                       style: TextStyle(
-                        color: Colors.black,
+                        color: AppColors.black,
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                       ),
@@ -118,8 +120,8 @@ class AffirmationsScreenOne extends StatelessWidget {
             ),
           );
         },
-        foregroundColor: Colors.white,
-        backgroundColor: Colors.purple,
+        foregroundColor: AppColors.white,
+        backgroundColor: AppColors.purple,
         child: Icon(Icons.add),
       ),
     );
@@ -134,7 +136,7 @@ Widget commonTile({required String myAffirmation}) {
     child: Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.black,
+        color: AppColors.black,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(
@@ -142,7 +144,7 @@ Widget commonTile({required String myAffirmation}) {
         child: Text(
           myAffirmation,
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontSize: 16,
           ),

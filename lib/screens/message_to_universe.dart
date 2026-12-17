@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mpt_production/screens/history_messages_sent_to_universe.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
+import '../constants/app_colors.dart';
+
 class MessageToUniverse extends StatelessWidget {
   const MessageToUniverse({super.key});
 
@@ -10,7 +12,7 @@ class MessageToUniverse extends StatelessWidget {
     return Scaffold(
 
 
-      backgroundColor: Colors.blue,
+      backgroundColor: AppColors.blue,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Center(
@@ -21,19 +23,19 @@ class MessageToUniverse extends StatelessWidget {
                   begin: AlignmentGeometry.topLeft,
                   end: AlignmentGeometry.bottomRight,
                   colors: [
-                    Colors.indigo,
-                    Colors.blue.shade900,
-                    Colors.cyan,
-                    Colors.blue,
+                   AppColors.indigo_gradient,
+                   AppColors.blue900,
+                   AppColors.cyan,
+                   AppColors.blue_gradient,
                   ],
                 ),
               ),
               child: Column(children: [
                 SizedBox(height: 50,),
           
-                Text("Message to the Universe",style: TextStyle(color: Colors.white,fontSize: 28,fontWeight: FontWeight.bold),),
+                Text("Message to the Universe",style: TextStyle(color: AppColors.white,fontSize: 28,fontWeight: FontWeight.bold),),
                 SizedBox(height: 10,),
-                Text("Type your intentions and send them out",style: TextStyle(color: Colors.white,fontSize: 16),),
+                Text("Type your intentions and send them out",style: TextStyle(color: AppColors.white,fontSize: 16),),
                 SizedBox(height: 5,),
           
                 Padding(
@@ -41,7 +43,7 @@ class MessageToUniverse extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(15),
-                      color: Colors.grey.shade900
+                      color: AppColors.grey900
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(15),
@@ -50,10 +52,10 @@ class MessageToUniverse extends StatelessWidget {
                         decoration: InputDecoration(
                           border: InputBorder.none,
                           hintText: '(example) Dear Universe, \n I am here to ask your for .....',
-                          fillColor: Colors.black,
-                          hintStyle: TextStyle(color: Colors.white, fontSize: 18),
+                          fillColor: AppColors.black,
+                          hintStyle: TextStyle(color: AppColors.white, fontSize: 18),
                         ),
-                        style: TextStyle(color: Colors.white, fontSize: 18),
+                        style: TextStyle(color: AppColors.white, fontSize: 18),
                         textAlign: TextAlign.start,
                       ),
                     ),
@@ -63,12 +65,12 @@ class MessageToUniverse extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 50),
                   child: ElevatedButton(onPressed: (){}, style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
-                    foregroundColor: Colors.white
+                    backgroundColor: AppColors.green,
+                    foregroundColor: AppColors.white
                   ),child: Row(mainAxisAlignment: MainAxisAlignment.center,children: [
-                    Icon(Icons.send,color: Colors.yellow,),
-                    Text("Send to Universe",style: TextStyle(color: Colors.white, fontSize: 20),),
-                    Icon(Icons.sunny,color: Colors.yellow,),
+                    Icon(Icons.send,color: AppColors.yellow,),
+                    Text("Send to Universe",style: TextStyle(color: AppColors.white, fontSize: 20),),
+                    Icon(Icons.sunny,color: AppColors.yellow,),
                   ],)),
                 ),
           
@@ -80,11 +82,11 @@ class MessageToUniverse extends StatelessWidget {
                   child: ElevatedButton(onPressed: (){
                     Navigator.push(context, MaterialPageRoute(builder: (context)=>HistoryMessagesSentToUniverse()));
                   }, style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.indigo,
-                      foregroundColor: Colors.white
+                      backgroundColor: AppColors.indigo,
+                      foregroundColor: AppColors.white
                   ),child: Row(mainAxisAlignment: MainAxisAlignment.center,children: [
           
-                    Text("Sent Messages",style: TextStyle(color: Colors.white, fontSize: 20),),
+                    Text("Sent Messages",style: TextStyle(color: AppColors.white, fontSize: 20),),
                   ],)),
                 )
           

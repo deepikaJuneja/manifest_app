@@ -3,15 +3,17 @@ import 'package:mpt_production/screens/create_gratitude_screen.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 import 'package:mpt_production/screens/my_gratitude.dart';
 
+import '../constants/app_colors.dart';
+
 class GratitudeScreen extends StatelessWidget {
   const GratitudeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -19,13 +21,13 @@ class GratitudeScreen extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Text(
           "Gratitude",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontSize: 20,
           ),
@@ -38,7 +40,7 @@ class GratitudeScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -49,7 +51,7 @@ class GratitudeScreen extends StatelessWidget {
             children: [
               Text(
                 "Create your Gratitude and start Practicing",
-                style: TextStyle(color: Colors.blue),
+                style: TextStyle(color: AppColors.blue),
               ),
               InkWell(onTap: (){
                 Navigator.push(context, MaterialPageRoute(builder: (context)=>MyGratitude()));
@@ -77,8 +79,8 @@ class GratitudeScreen extends StatelessWidget {
         onPressed: () {
           Navigator.push(context, MaterialPageRoute(builder: (context)=>CreateGratitudeScreen()));
         },
-        foregroundColor: Colors.white,
-        backgroundColor: Colors.purple,
+        foregroundColor: AppColors.white,
+        backgroundColor: AppColors.purple,
         child: Icon(Icons.add),
       ),
 
@@ -96,7 +98,7 @@ Widget commonTile({required String myAffirmation}) {
     child: Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.black,
+        color: AppColors.black,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(
@@ -104,7 +106,7 @@ Widget commonTile({required String myAffirmation}) {
         child: Text(
           myAffirmation,
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontSize: 16,
           ),

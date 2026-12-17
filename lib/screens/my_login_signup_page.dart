@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mpt_production/constants/app_colors.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 
 class MyLoginSignupPage extends StatefulWidget {
@@ -27,7 +28,7 @@ class _MyLoginSignupPageState extends State<MyLoginSignupPage> {
         
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF6B46C1), Color(0xFF4F46E5), Color(0xFF2563EB)],
+              colors: [AppColors.purple_gradient, AppColors.indigo_gradient, AppColors.blue_gradient],
               // purple , indigo , blue
             ),
           ),
@@ -54,7 +55,7 @@ class _MyLoginSignupPageState extends State<MyLoginSignupPage> {
                   padding: const EdgeInsets.all(16.0),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Colors.white30,
+                      color: AppColors.white30,
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: Padding(
@@ -68,9 +69,9 @@ class _MyLoginSignupPageState extends State<MyLoginSignupPage> {
                                 child: commonTabButton(
                                   tabButtonName: "Login",
                                   tabButtonBackgroundColor: isLogin
-                                      ? Colors.yellow
-                                      : Colors.white30,
-                                  tabButtonForegroundColor: isLogin ? Colors.black : Colors.white,
+                                      ? AppColors.yellow
+                                      : AppColors.white30,
+                                  tabButtonForegroundColor: isLogin ? AppColors.black : AppColors.white,
                                   fontWeightOnSelect: isLogin ? FontWeight.bold : FontWeight.normal,
                                   onTapOnTabButton: () {
                                     if (isLogin == false) {
@@ -85,9 +86,9 @@ class _MyLoginSignupPageState extends State<MyLoginSignupPage> {
                                 child: commonTabButton(
                                   tabButtonName: "Sign Up",
                                   tabButtonBackgroundColor: !isLogin
-                                      ? Colors.yellow
-                                      : Colors.white30,
-                                  tabButtonForegroundColor: !isLogin ? Colors.black : Colors.white,
+                                      ? AppColors.yellow
+                                      : AppColors.white30,
+                                  tabButtonForegroundColor: !isLogin ? AppColors.black : AppColors.white,
                                   fontWeightOnSelect: !isLogin ? FontWeight.bold : FontWeight.normal,
                                   onTapOnTabButton: () {
                                     if (isLogin == true) {
@@ -165,7 +166,7 @@ class _MyLoginSignupPageState extends State<MyLoginSignupPage> {
                                           "Terms of Use and our Privacy Policy",
                                           style: TextStyle(
                                             fontSize: 15,
-                                            color: Colors.orange,
+                                            color: AppColors.orange,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
@@ -202,7 +203,7 @@ class _MyLoginSignupPageState extends State<MyLoginSignupPage> {
                                 child: commonButtonSocialLogin(
                                   imagePath: "assets/google.png",
                                   socialMediaName: "Google",
-                                  socialMediaNameFontColor: Colors.blue,
+                                  socialMediaNameFontColor: AppColors.blue,
                                   socialButtonCallBack: () {},
                                 ),
                               ),
@@ -213,7 +214,7 @@ class _MyLoginSignupPageState extends State<MyLoginSignupPage> {
                                 child: commonButtonSocialLogin(
                                   imagePath: "assets/facebook.png",
                                   socialMediaName: "Facebook",
-                                  socialMediaNameFontColor: Colors.blue,
+                                  socialMediaNameFontColor: AppColors.blue,
                                   socialButtonCallBack: () {},
                                 ),
                               ),
@@ -244,7 +245,7 @@ Widget logoHeader() {
       Text(
         "Manifest",
         style: TextStyle(
-          color: Colors.white,
+          color: AppColors.white,
           fontSize: 40,
           fontWeight: FontWeight.bold,
         ),
@@ -258,7 +259,7 @@ Widget dynamicMessageSignUp() {
     "Begin your Manifestation journey",
     style: TextStyle(
       fontSize: 18,
-      color: Colors.yellow,
+      color: AppColors.yellow,
       fontWeight: FontWeight.bold,
     ),
     textAlign: .center,
@@ -272,7 +273,7 @@ Widget dynamicMessageLogin() {
     "Welcome back! continue your journey",
     style: TextStyle(
       fontSize: 18,
-      color: Colors.yellow,
+      color: AppColors.yellow,
       fontWeight: FontWeight.bold,
     ),
     textAlign: .center,
@@ -311,11 +312,11 @@ Widget comboTextFieldCombo({
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(fieldTitle, style: TextStyle(color: Colors.white, fontSize: 16)),
+      Text(fieldTitle, style: TextStyle(color: AppColors.white, fontSize: 16)),
       SizedBox(height: 8),
       Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(12),
         ),
         child: TextField(
@@ -323,7 +324,7 @@ Widget comboTextFieldCombo({
           style: TextStyle(fontSize: 18),
           decoration: InputDecoration(
             hint: Text(textFieldhint),
-            hintStyle: TextStyle(color: Colors.grey),
+            hintStyle: TextStyle(color: AppColors.grey),
             prefixIcon: Icon(prefixTFIcon),
           ),
         ),
@@ -344,11 +345,11 @@ Widget comboPasswordFieldCombo({
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(fieldTitle, style: TextStyle(color: Colors.white, fontSize: 16)),
+      Text(fieldTitle, style: TextStyle(color: AppColors.white, fontSize: 16)),
       SizedBox(height: 8),
       Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(12),
         ),
         child: TextField(
@@ -357,7 +358,7 @@ Widget comboPasswordFieldCombo({
           style: TextStyle(fontSize: 18),
           decoration: InputDecoration(
             hint: Text("•••••••••"),
-            hintStyle: TextStyle(color: Colors.grey),
+            hintStyle: TextStyle(color: AppColors.grey),
             prefixIcon: Icon(prefixTFIcon),
             suffixIcon: IconButton(
               onPressed: suffixIconOnpress,
@@ -381,13 +382,13 @@ Widget commonSubmitButton({
     width: double.infinity,
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(12),
-      gradient: LinearGradient(colors: [Colors.yellow, Colors.orange]),
+      gradient: LinearGradient(colors: [AppColors.yellow, AppColors.orange]),
     ),
     child: ElevatedButton(
       onPressed: loginOrcreateAccount,
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.transparent,
-        shadowColor: Colors.transparent,
+        backgroundColor: AppColors.transparent,
+        shadowColor: AppColors.transparent,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       child: Text(
@@ -432,7 +433,7 @@ Widget checkBoxCombo({
     children: [
       Checkbox(value: valueTrueFalse, onChanged: checkboxVoidFunction),
       SizedBox(width: 8),
-      Text("Remember me", style: TextStyle(color: Colors.white)),
+      Text("Remember me", style: TextStyle(color: AppColors.white)),
     ],
   );
 }
@@ -442,7 +443,7 @@ Widget resetPasswordLink() {
     onPressed: () {},
     child: Text(
       "Reset Password",
-      style: TextStyle(color: Colors.orange, fontSize: 15),
+      style: TextStyle(color: AppColors.orange, fontSize: 15),
     ),
   );
 }
@@ -450,15 +451,15 @@ Widget resetPasswordLink() {
 Widget dividerSeparation() {
   return Row(
     children: [
-      Expanded(child: Container(height: 1, color: Colors.white)),
+      Expanded(child: Container(height: 1, color: AppColors.white)),
       const Padding(
         padding: EdgeInsets.symmetric(horizontal: 16),
         child: Text(
           'Or continue with',
-          style: TextStyle(color: Colors.white, fontSize: 16),
+          style: TextStyle(color: AppColors.white, fontSize: 16),
         ),
       ),
-      Expanded(child: Container(height: 1, color: Colors.white)),
+      Expanded(child: Container(height: 1, color: AppColors.white)),
     ],
   );
 }

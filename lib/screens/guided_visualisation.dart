@@ -2,15 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:mpt_production/screens/home_screen.dart';
 import 'package:mpt_production/screens/session_in_progress_visualisation.dart';
 
+import '../constants/app_colors.dart';
+
 class GuidedVisualisation extends StatelessWidget {
   const GuidedVisualisation({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade900,
+      backgroundColor: AppColors.grey900,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade800,
+        backgroundColor: AppColors.grey800,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -18,14 +20,14 @@ class GuidedVisualisation extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         title: Center(
           child: Text(
             "Guided Visualisation",
             style: TextStyle(
-              color: Colors.purple,
+              color: AppColors.purple,
               fontWeight: FontWeight.bold,
               fontSize: 25,
             ),
@@ -39,7 +41,7 @@ class GuidedVisualisation extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => HomeScreen()),
               );
             },
-            icon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home, color: AppColors.white),
           ),
         ],
       ),
@@ -90,7 +92,7 @@ Widget commonTileGuidedVisualisation({
       SizedBox(height: 20),
       Container(
         decoration: BoxDecoration(
-          border: BoxBorder.all(color: Colors.grey),
+          border: BoxBorder.all(color: AppColors.grey),
           borderRadius: BorderRadius.circular(15),
         ),
         child: Padding(
@@ -112,7 +114,7 @@ Widget commonTileGuidedVisualisation({
               Text(
                 videoTitle,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppColors.white,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
@@ -121,8 +123,8 @@ Widget commonTileGuidedVisualisation({
               ElevatedButton(
                 onPressed: navigateToStartSession,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple,
-                  foregroundColor: Colors.white,
+                  backgroundColor: AppColors.purple,
+                  foregroundColor: AppColors.white,
                 ),
                 child: Text(
                   "Start Session",
@@ -142,16 +144,16 @@ Widget proBanner() {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      Icon(Icons.workspace_premium, color: Colors.yellow),
+      Icon(Icons.workspace_premium, color: AppColors.yellow),
       Text(
         "ONLY FOR PRO MEMBERS",
         style: TextStyle(
-          color: Colors.white,
+          color: AppColors.white,
           fontWeight: FontWeight.bold,
           fontSize: 20,
         ),
       ),
-      Icon(Icons.workspace_premium, color: Colors.yellow),
+      Icon(Icons.workspace_premium, color: AppColors.yellow),
     ],
   );
 }
